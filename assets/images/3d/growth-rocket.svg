@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 280" fill="none">
+  <style>
+    .chip-a { transform-box: fill-box; transform-origin: center; animation: chipFloatA 5.4s ease-in-out infinite; }
+    .chip-b { transform-box: fill-box; transform-origin: center; animation: chipFloatB 6s ease-in-out -2.8s infinite; }
+    @keyframes chipFloatA { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+    @keyframes chipFloatB { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(6px); } }
+    @media (prefers-reduced-motion: reduce) { .chip-a, .chip-b { animation: none; } }
+  </style>
+  <defs>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#8B7CF6" stop-opacity="0.26"/>
+      <stop offset="58%" stop-color="#2596BE" stop-opacity="0.15"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="extrude" x1="56" y1="62" x2="236" y2="228" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#B9B2F4"/><stop offset="1" stop-color="#9BD3EC"/>
+    </linearGradient>
+    <linearGradient id="card" x1="50" y1="54" x2="226" y2="220" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFFFFF"/><stop offset="0.55" stop-color="#F7F5FF"/><stop offset="1" stop-color="#EAF7FE"/>
+    </linearGradient>
+    <linearGradient id="rocketBody" x1="115" y1="80" x2="180" y2="175" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFFFFF"/><stop offset="0.5" stop-color="#DFF3FC"/><stop offset="1" stop-color="#B9B2F4"/>
+    </linearGradient>
+    <linearGradient id="rocketNose" x1="145" y1="70" x2="185" y2="115" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#38BDF8"/><stop offset="1" stop-color="#6D5CE7"/>
+    </linearGradient>
+    <linearGradient id="flame" x1="100" y1="160" x2="132" y2="194" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#38BDF8"/><stop offset="1" stop-color="#8B7CF6"/>
+    </linearGradient>
+    <filter id="sh" x="16" y="30" width="248" height="230" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="16" stdDeviation="13" flood-color="#253D73" flood-opacity="0.16"/>
+    </filter>
+    <filter id="csh" x="0" y="0" width="280" height="280" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="9" stdDeviation="7" flood-color="#1E466E" flood-opacity="0.16"/>
+    </filter>
+  </defs>
+  <circle cx="140" cy="142" r="118" fill="url(#glow)"/>
+  <g filter="url(#sh)" transform="rotate(4 140 142)">
+    <rect x="47" y="64" width="186" height="162" rx="26" fill="url(#extrude)"/>
+    <rect x="54" y="54" width="186" height="162" rx="26" fill="url(#card)" stroke="#FFFFFF" stroke-width="2.5"/>
+    <path d="M74 176l34-30 26 14 52-52" stroke="#D5E8F7" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M74 176l34-30 26 14 52-52" stroke="url(#rocketNose)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- 3D Rocket -->
+    <g transform="rotate(42 146 132)">
+      <path d="M126 148c-12 6-20 18-20 18s12-8 18-20h2Z" fill="url(#flame)"/>
+      <path d="M134 156c-5 12-4 22-4 22s10-6 14-18l-10-4Z" fill="#60C6EA"/>
+      <path d="M124 138l-14 14 14 6 6-14-6-6Z" fill="#2596BE"/>
+      <path d="M168 138l14 14-14 6-6-14 6-6Z" fill="#7C6EF2"/>
+      <path d="M146 72c18 18 24 44 20 74h-40c-4-30 2-56 20-74Z" fill="url(#rocketBody)" stroke="#C6DFF2" stroke-width="2"/>
+      <path d="M146 72c10 10 16 22 19 36h-38c3-14 9-26 19-36Z" fill="url(#rocketNose)"/>
+      <circle cx="146" cy="124" r="10" fill="#FFFFFF" stroke="#3D75D4" stroke-width="3"/>
+      <circle cx="146" cy="124" r="4.5" fill="#38BDF8"/>
+    </g>
+  </g>
+  <g class="chip-a" filter="url(#csh)">
+    <rect x="20" y="30" width="88" height="48" rx="16" fill="#FFFFFF" stroke="#D9ECFA" stroke-width="1.5"/>
+    <circle cx="44" cy="54" r="13" fill="#EAF7FC"/>
+    <path d="M44 47v14m0-14-5 5m5-5 5 5" stroke="#2596BE" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="64" y="45" width="32" height="7" rx="3.5" fill="#172B3A"/>
+    <rect x="64" y="57" width="22" height="5.5" rx="2.75" fill="#82B0D0"/>
+  </g>
+  <g class="chip-b" filter="url(#csh)">
+    <rect x="166" y="188" width="96" height="54" rx="16" fill="#FFFFFF" stroke="#E2E0FA" stroke-width="1.5"/>
+    <rect x="178" y="200" width="40" height="6.5" rx="3.25" fill="#172B3A"/>
+    <rect x="178" y="211" width="24" height="5" rx="2.5" fill="#9A94D8"/>
+    <path d="M180 231v-7m9 7v-12m9 12v-17" stroke="#6D5CE7" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="240" cy="215" r="11" fill="#ECFDF5"/>
+    <path d="m235 215 3.5 3.5 6.5-7" stroke="#0D9488" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <path d="M242 74l3-6 3 6 6 3-6 3-3 6-3-6-6-3 6-3Z" fill="#FFFFFF" stroke="#9B90F6" stroke-width="1.5"/>
+  <circle cx="38" cy="196" r="6" fill="#2596BE" fill-opacity="0.32"/>
+</svg>

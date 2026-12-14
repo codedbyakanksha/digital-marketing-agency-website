@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 280" fill="none">
+  <style>
+    .chip-a { transform-box: fill-box; transform-origin: center; animation: chipFloatA 5.2s ease-in-out infinite; }
+    .chip-b { transform-box: fill-box; transform-origin: center; animation: chipFloatB 5.8s ease-in-out -2.6s infinite; }
+    @keyframes chipFloatA { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+    @keyframes chipFloatB { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(5px); } }
+    @media (prefers-reduced-motion: reduce) { .chip-a, .chip-b { animation: none; } }
+  </style>
+  <defs>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#2596BE" stop-opacity="0.28"/><stop offset="60%" stop-color="#8B7CF6" stop-opacity="0.14"/><stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="extrude" x1="48" y1="68" x2="236" y2="232" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#9BD3EC"/><stop offset="1" stop-color="#B9B2F4"/>
+    </linearGradient>
+    <linearGradient id="card" x1="44" y1="50" x2="226" y2="224" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFFFFF"/><stop offset="0.58" stop-color="#F2FAFF"/><stop offset="1" stop-color="#EEECFF"/>
+    </linearGradient>
+    <linearGradient id="screen" x1="65" y1="78" x2="205" y2="176" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#172B3A"/><stop offset="1" stop-color="#234968"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#38BDF8"/><stop offset="1" stop-color="#8B7CF6"/></linearGradient>
+    <filter id="sh" x="16" y="30" width="248" height="230" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="16" stdDeviation="13" flood-color="#1A4F75" flood-opacity="0.16"/>
+    </filter>
+    <filter id="csh" x="0" y="0" width="280" height="280" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="9" stdDeviation="7" flood-color="#1B4D74" flood-opacity="0.16"/>
+    </filter>
+  </defs>
+  <circle cx="140" cy="142" r="118" fill="url(#glow)"/>
+  <g filter="url(#sh)" transform="rotate(-4 140 142)">
+    <rect x="47" y="64" width="186" height="162" rx="26" fill="url(#extrude)"/>
+    <rect x="40" y="54" width="186" height="162" rx="26" fill="url(#card)" stroke="#FFFFFF" stroke-width="2.5"/>
+    <!-- 3D Laptop Screen & Base -->
+    <rect x="64" y="76" width="138" height="94" rx="14" fill="url(#screen)" stroke="#C6E2F5" stroke-width="2"/>
+    <circle cx="79" cy="90" r="3.5" fill="#38BDF8"/>
+    <circle cx="90" cy="90" r="3.5" fill="#8B7CF6"/>
+    <circle cx="101" cy="90" r="3.5" fill="#0D9488"/>
+    <!-- Code lines -->
+    <rect x="78" y="106" width="46" height="6" rx="3" fill="#38BDF8"/>
+    <rect x="130" y="106" width="28" height="6" rx="3" fill="#8B7CF6"/>
+    <rect x="88" y="120" width="68" height="6" rx="3" fill="#64B5DF" fill-opacity="0.7"/>
+    <rect x="88" y="134" width="52" height="6" rx="3" fill="#A59DF8" fill-opacity="0.75"/>
+    <rect x="78" y="148" width="84" height="6" rx="3" fill="#38BDF8" fill-opacity="0.55"/>
+    <!-- Laptop Base -->
+    <path d="M52 174h162l12 16a6 6 0 0 1-4.8 9.6H44.8a6 6 0 0 1-4.8-9.6l12-16Z" fill="#DCECF8" stroke="#FFFFFF" stroke-width="2"/>
+    <rect x="115" y="180" width="36" height="5" rx="2.5" fill="#9AC3DF"/>
+  </g>
+  <g class="chip-a" filter="url(#csh)">
+    <rect x="168" y="26" width="90" height="48" rx="16" fill="url(#accent)" stroke="#FFFFFF" stroke-opacity="0.6" stroke-width="1.5"/>
+    <path d="m185 44-5 6 5 6m14-12 5 6-5 6m-5-13-4 14" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="213" y="41" width="33" height="6.5" rx="3.25" fill="#FFFFFF"/>
+    <rect x="213" y="53" width="22" height="5" rx="2.5" fill="#E0F4FD"/>
+  </g>
+  <g class="chip-b" filter="url(#csh)">
+    <rect x="18" y="188" width="96" height="52" rx="16" fill="#FFFFFF" stroke="#D9ECFA" stroke-width="1.5"/>
+    <circle cx="43" cy="214" r="13" fill="#ECFDF5"/>
+    <path d="m38 216 5-7 5 7" stroke="#0D9488" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="63" y="205" width="38" height="6.5" rx="3.25" fill="#172B3A"/>
+    <rect x="63" y="217" width="26" height="5" rx="2.5" fill="#82B0D0"/>
+  </g>
+  <circle cx="242" cy="186" r="6" fill="#8B7CF6" fill-opacity="0.35"/>
+</svg>

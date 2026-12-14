@@ -8,9 +8,9 @@
   <title>Journal — Business Doctor</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-  <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"></noscript>
   <link rel="preload" as="image" href="assets/images/social-media-team.jpg" imagesrcset="assets/images/social-media-team-sm.jpg 540w, assets/images/social-media-team.jpg 960w" imagesizes="(max-width: 900px) 92vw, 46vw" fetchpriority="high">
   <link rel="stylesheet" href="assets/css/site.css">
   <script defer src="assets/js/site.js"></script>
@@ -18,6 +18,11 @@
 <body id="top" data-page="blog">
   <div class="preloader" aria-hidden="true"><a class="brand brand-loader" href="index.html"><span class="brand-mark" aria-hidden="true">BD</span><span class="brand-name">BUSINESS DOCTOR</span></a><span class="loader-track"><i></i></span></div>
   <div class="scroll-progress" aria-hidden="true"></div>
+  <div class="site-ambient-bg" aria-hidden="true">
+    <span class="site-ambient-dots"></span>
+    <span class="site-ambient-orb site-ambient-orb-a"></span>
+    <span class="site-ambient-orb site-ambient-orb-b"></span>
+  </div>
   <!-- TOP CONTACT & ANNOUNCEMENT BAR -->
   <div class="top-bar" role="region" aria-label="Contact and promotional announcement">
     <div class="top-bar-inner">
@@ -128,6 +133,13 @@
   </header>
   <main>
     <section class="page-hero blog-page-hero page-hero-split">
+      <div class="hero-atmosphere hero-atmosphere-subtle" aria-hidden="true">
+        <span class="hero-particles"></span>
+        <span class="hero-glow-blue"></span>
+        <span class="hero-glow-lavender"></span>
+        <span class="hero-wave hero-wave-one"></span>
+        <span class="hero-wave hero-wave-two"></span>
+      </div>
       <div class="page-hero-copy">
         <div class="section-kicker reveal-up"><span>01</span><span class="kicker-rule"></span><span>The journal</span></div>
         <h1 class="page-title split-lines">Digital growth insights,<br><em>engineered for clarity.</em></h1>
@@ -146,7 +158,7 @@
         <span class="page-aside-orb page-aside-orb-lavender" aria-hidden="true"></span>
       </div>
     </section>
-    <section class="section blog-section">
+    <section class="section blog-section bg-ambient-glow">
       <div class="blog-featured reveal-up">
         <div class="blog-image blog-image-feature">
           <img src="assets/images/seo-analytics-photo.jpg" width="960" height="640" loading="lazy" decoding="async" alt="SEO and search analytics dashboard display">
@@ -176,7 +188,7 @@
           <button class="blog-filter" type="button" data-blog-filter="web-tech" aria-pressed="false">Web &amp; IT</button>
           <button class="blog-filter" type="button" data-blog-filter="ecommerce-brand" aria-pressed="false">E-Commerce &amp; Brand</button>
         </div>
-        <p class="blog-count" id="blogCount">Showing 6 of 12 articles</p>
+        <p class="blog-count" id="blogCount">Showing 12 of 12 articles</p>
       </div>
 
       <div class="blog-grid">
@@ -361,16 +373,26 @@
         </article>
       </div>
 
-      <div class="blog-load-more-wrap" id="blogLoadMoreWrap">
-        <button class="blog-load-more" id="blogLoadMore" type="button">Load More Articles <span aria-hidden="true">↓</span></button>
-      </div>
     </section>
 
-    <section class="section faq-section section-tint" id="faq">
-      <div class="section-header">
-        <p class="section-kicker reveal-up">JOURNAL · FAQS</p>
-        <h2 class="display-heading heading-gradient reveal-up">Questions About Our Insights &amp; Resources</h2>
-        <p class="body-large faq-intro reveal-up">Everything you need to know about our digital growth guides, topics covered, and how to put these strategies into practice.</p>
+    <section class="section section-has-showcase faq-section section-tint" id="faq">
+      <div class="section-stage-ambient" aria-hidden="true">
+        <span class="stage-orb stage-orb-left"></span>
+        <span class="stage-orb stage-orb-right"></span>
+        <span class="stage-mesh"></span>
+      </div>
+      <div class="section-header-showcase">
+        <div class="header-visual-3d header-visual-left reveal-up" aria-hidden="true">
+          <div class="header-visual-stage"><img src="assets/images/3d/editorial-insights.svg" width="280" height="280" loading="lazy" decoding="async" alt=""></div>
+        </div>
+        <div class="section-header">
+          <p class="section-kicker reveal-up">JOURNAL · FAQS</p>
+          <h2 class="display-heading heading-gradient reveal-up">Questions About Our Insights &amp; Resources</h2>
+          <p class="body-large faq-intro reveal-up">Everything you need to know about our digital growth guides, topics covered, and how to put these strategies into practice.</p>
+        </div>
+        <div class="header-visual-3d header-visual-right reveal-up" aria-hidden="true">
+          <div class="header-visual-stage"><img src="assets/images/3d/faq-guidance.svg" width="280" height="280" loading="lazy" decoding="async" alt=""></div>
+        </div>
       </div>
       <div class="faq-layout">
         <div class="faq-intro-col">

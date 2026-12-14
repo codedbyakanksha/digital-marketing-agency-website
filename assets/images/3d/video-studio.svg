@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 280" fill="none">
+  <style>
+    .chip-a { transform-box: fill-box; transform-origin: center; animation: chipFloatA 5.4s ease-in-out infinite; }
+    .chip-b { transform-box: fill-box; transform-origin: center; animation: chipFloatB 5.8s ease-in-out -2.7s infinite; }
+    @keyframes chipFloatA { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+    @keyframes chipFloatB { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(5px); } }
+    @media (prefers-reduced-motion: reduce) { .chip-a, .chip-b { animation: none; } }
+  </style>
+  <defs>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#38BDF8" stop-opacity="0.28"/><stop offset="60%" stop-color="#8B7CF6" stop-opacity="0.14"/><stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/></radialGradient>
+    <linearGradient id="extrude" x1="56" y1="62" x2="236" y2="228" gradientUnits="userSpaceOnUse"><stop stop-color="#9BD3EC"/><stop offset="1" stop-color="#B9B2F4"/></linearGradient>
+    <linearGradient id="card" x1="50" y1="54" x2="226" y2="220" gradientUnits="userSpaceOnUse"><stop stop-color="#FFFFFF"/><stop offset="0.58" stop-color="#F2FAFF"/><stop offset="1" stop-color="#EEECFF"/></linearGradient>
+    <linearGradient id="playGrad" x1="115" y1="90" x2="180" y2="155" gradientUnits="userSpaceOnUse"><stop stop-color="#2596BE"/><stop offset="1" stop-color="#8B7CF6"/></linearGradient>
+    <filter id="sh" x="16" y="30" width="248" height="230" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB"><feDropShadow dx="0" dy="16" stdDeviation="13" flood-color="#1A4F75" flood-opacity="0.16"/></filter>
+    <filter id="csh" x="0" y="0" width="280" height="280" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB"><feDropShadow dx="0" dy="9" stdDeviation="7" flood-color="#1B4D74" flood-opacity="0.16"/></filter>
+  </defs>
+  <circle cx="140" cy="142" r="118" fill="url(#glow)"/>
+  <g filter="url(#sh)" transform="rotate(4 140 142)">
+    <rect x="47" y="64" width="186" height="162" rx="26" fill="url(#extrude)"/>
+    <rect x="54" y="54" width="186" height="162" rx="26" fill="url(#card)" stroke="#FFFFFF" stroke-width="2.5"/>
+    <!-- Studio Frame / Video Player -->
+    <rect x="74" y="76" width="146" height="88" rx="16" fill="#172B3A" stroke="#CBE3F5" stroke-width="2"/>
+    <circle cx="147" cy="120" r="24" fill="url(#playGrad)" stroke="#FFFFFF" stroke-width="2.5"/>
+    <path d="m141 110 16 10-16 10v-20Z" fill="#FFFFFF"/>
+    <!-- Editing Timeline Tracks -->
+    <rect x="74" y="174" width="84" height="10" rx="5" fill="#68C3E6"/>
+    <rect x="164" y="174" width="56" height="10" rx="5" fill="#8B7CF6"/>
+    <rect x="74" y="191" width="112" height="8" rx="4" fill="#CFE4F4"/>
+    <path d="M126 168v34" stroke="#2596BE" stroke-width="2.5" stroke-linecap="round"/>
+  </g>
+  <g class="chip-a" filter="url(#csh)">
+    <rect x="18" y="30" width="90" height="48" rx="16" fill="#FFFFFF" stroke="#D9ECFA" stroke-width="1.5"/>
+    <circle cx="42" cy="54" r="13" fill="#EAF7FC"/>
+    <circle cx="42" cy="54" r="6" stroke="#2596BE" stroke-width="2.4"/>
+    <circle cx="42" cy="54" r="2" fill="#8B7CF6"/>
+    <rect x="62" y="45" width="34" height="6.5" rx="3.25" fill="#172B3A"/>
+    <rect x="62" y="57" width="22" height="5" rx="2.5" fill="#82B0D0"/>
+  </g>
+  <g class="chip-b" filter="url(#csh)">
+    <rect x="168" y="188" width="92" height="52" rx="16" fill="url(#playGrad)" stroke="#FFFFFF" stroke-opacity="0.55" stroke-width="1.5"/>
+    <path d="M185 218v-8m6 8v-14m6 14v-10m6 10v-16" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"/>
+    <rect x="215" y="205" width="32" height="7" rx="3.5" fill="#FFFFFF"/>
+    <rect x="215" y="218" width="22" height="5.5" rx="2.75" fill="#EAE6FF"/>
+  </g>
+</svg>

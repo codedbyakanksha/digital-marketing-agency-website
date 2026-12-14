@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 280" fill="none">
+  <style>
+    .chip-a { transform-box: fill-box; transform-origin: center; animation: chipFloatA 5.2s ease-in-out infinite; }
+    .chip-b { transform-box: fill-box; transform-origin: center; animation: chipFloatB 5.8s ease-in-out -2.6s infinite; }
+    @keyframes chipFloatA { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+    @keyframes chipFloatB { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(5px); } }
+    @media (prefers-reduced-motion: reduce) { .chip-a, .chip-b { animation: none; } }
+  </style>
+  <defs>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#8B7CF6" stop-opacity="0.28"/><stop offset="60%" stop-color="#38BDF8" stop-opacity="0.14"/><stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/></radialGradient>
+    <linearGradient id="extrude" x1="48" y1="68" x2="236" y2="232" gradientUnits="userSpaceOnUse"><stop stop-color="#B9B2F4"/><stop offset="1" stop-color="#9BD3EC"/></linearGradient>
+    <linearGradient id="card" x1="44" y1="50" x2="226" y2="224" gradientUnits="userSpaceOnUse"><stop stop-color="#FFFFFF"/><stop offset="0.58" stop-color="#F7F5FF"/><stop offset="1" stop-color="#EAF7FE"/></linearGradient>
+    <linearGradient id="nib" x1="115" y1="86" x2="175" y2="174" gradientUnits="userSpaceOnUse"><stop stop-color="#38BDF8"/><stop offset="0.5" stop-color="#3D75D4"/><stop offset="1" stop-color="#8B7CF6"/></linearGradient>
+    <filter id="sh" x="16" y="30" width="248" height="230" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB"><feDropShadow dx="0" dy="16" stdDeviation="13" flood-color="#253D73" flood-opacity="0.16"/></filter>
+    <filter id="csh" x="0" y="0" width="280" height="280" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB"><feDropShadow dx="0" dy="9" stdDeviation="7" flood-color="#1E466E" flood-opacity="0.16"/></filter>
+  </defs>
+  <circle cx="140" cy="142" r="118" fill="url(#glow)"/>
+  <g filter="url(#sh)" transform="rotate(-4 140 142)">
+    <rect x="47" y="64" width="186" height="162" rx="26" fill="url(#extrude)"/>
+    <rect x="40" y="54" width="186" height="162" rx="26" fill="url(#card)" stroke="#FFFFFF" stroke-width="2.5"/>
+    <!-- Layered Design Swatch Cards -->
+    <rect x="64" y="82" width="102" height="110" rx="16" fill="#FFFFFF" stroke="#D9ECFA" stroke-width="2" transform="rotate(-8 115 137)"/>
+    <rect x="92" y="80" width="106" height="110" rx="16" fill="#F2FAFF" stroke="#CFE3F6" stroke-width="2"/>
+    <circle cx="120" cy="110" r="14" fill="#2596BE"/>
+    <circle cx="148" cy="110" r="14" fill="#8B7CF6" fill-opacity="0.85"/>
+    <circle cx="172" cy="110" r="10" fill="#38BDF8"/>
+    <!-- 3D Pen Nib -->
+    <path d="m145 124 24 38-12 16h-24l-12-16 24-38Z" fill="url(#nib)" stroke="#FFFFFF" stroke-width="2.5" stroke-linejoin="round"/>
+    <circle cx="145" cy="153" r="4.5" fill="#FFFFFF"/>
+    <path d="M145 124v25" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/>
+  </g>
+  <g class="chip-a" filter="url(#csh)">
+    <rect x="168" y="26" width="90" height="48" rx="16" fill="#FFFFFF" stroke="#E2E0FA" stroke-width="1.5"/>
+    <rect x="180" y="38" width="22" height="22" rx="7" fill="url(#nib)"/>
+    <rect x="210" y="40" width="34" height="6.5" rx="3.25" fill="#172B3A"/>
+    <rect x="210" y="52" width="22" height="5" rx="2.5" fill="#9A94D8"/>
+  </g>
+  <g class="chip-b" filter="url(#csh)">
+    <rect x="18" y="188" width="96" height="52" rx="16" fill="url(#nib)" stroke="#FFFFFF" stroke-opacity="0.55" stroke-width="1.5"/>
+    <rect x="31" y="203" width="44" height="8" rx="4" fill="#FFFFFF"/>
+    <rect x="31" y="217" width="62" height="6" rx="3" fill="#E0F4FD" fill-opacity="0.85"/>
+  </g>
+</svg>

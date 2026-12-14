@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 280" fill="none">
+  <style>
+    .chip-a { transform-box: fill-box; transform-origin: center; animation: chipFloatA 5.3s ease-in-out infinite; }
+    .chip-b { transform-box: fill-box; transform-origin: center; animation: chipFloatB 5.9s ease-in-out -2.5s infinite; }
+    @keyframes chipFloatA { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+    @keyframes chipFloatB { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(5px); } }
+    @media (prefers-reduced-motion: reduce) { .chip-a, .chip-b { animation: none; } }
+  </style>
+  <defs>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.28"/><stop offset="60%" stop-color="#8B7CF6" stop-opacity="0.15"/><stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="extrude" x1="56" y1="62" x2="236" y2="228" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#9BD3EC"/><stop offset="1" stop-color="#B9B2F4"/>
+    </linearGradient>
+    <linearGradient id="card" x1="50" y1="54" x2="226" y2="220" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFFFFF"/><stop offset="0.58" stop-color="#F2FAFF"/><stop offset="1" stop-color="#EEECFF"/>
+    </linearGradient>
+    <linearGradient id="funnelTop" x1="80" y1="88" x2="200" y2="112" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#4CC3EA"/><stop offset="1" stop-color="#2596BE"/>
+    </linearGradient>
+    <linearGradient id="funnelMid" x1="94" y1="118" x2="186" y2="142" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#4C8CE0"/><stop offset="1" stop-color="#3D75D4"/>
+    </linearGradient>
+    <linearGradient id="funnelBot" x1="110" y1="148" x2="170" y2="188" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#8B7CF6"/><stop offset="1" stop-color="#6D5CE7"/>
+    </linearGradient>
+    <filter id="sh" x="16" y="30" width="248" height="230" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="16" stdDeviation="13" flood-color="#1A4F75" flood-opacity="0.16"/>
+    </filter>
+    <filter id="csh" x="0" y="0" width="280" height="280" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="9" stdDeviation="7" flood-color="#1B4D74" flood-opacity="0.16"/>
+    </filter>
+  </defs>
+  <circle cx="140" cy="142" r="118" fill="url(#glow)"/>
+  <g filter="url(#sh)" transform="rotate(4 140 142)">
+    <rect x="47" y="64" width="186" height="162" rx="26" fill="url(#extrude)"/>
+    <rect x="54" y="54" width="186" height="162" rx="26" fill="url(#card)" stroke="#FFFFFF" stroke-width="2.5"/>
+    <!-- 3D Conversion Funnel Layers -->
+    <path d="M84 86h126l-16 24H100L84 86Z" fill="url(#funnelTop)"/>
+    <path d="M103 117h88l-15 24h-58l-15-24Z" fill="url(#funnelMid)"/>
+    <path d="M121 148h52l-13 22v20l-26-7v-13l-13-22Z" fill="url(#funnelBot)"/>
+    <!-- 3D Click Cursor -->
+    <g filter="url(#csh)" transform="translate(8,4)">
+      <path d="m170 116 32 13-13 5-5 13-14-31Z" fill="#172B3A" stroke="#FFFFFF" stroke-width="2.5" stroke-linejoin="round"/>
+    </g>
+  </g>
+  <g class="chip-a" filter="url(#csh)">
+    <rect x="18" y="30" width="90" height="48" rx="16" fill="#FFFFFF" stroke="#D9ECFA" stroke-width="1.5"/>
+    <circle cx="42" cy="54" r="13" fill="#EAF7FC"/>
+    <circle cx="42" cy="54" r="6" stroke="#2596BE" stroke-width="2.2"/>
+    <circle cx="42" cy="54" r="2" fill="#2596BE"/>
+    <rect x="62" y="45" width="34" height="7" rx="3.5" fill="#172B3A"/>
+    <rect x="62" y="57" width="22" height="5.5" rx="2.75" fill="#82B0D0"/>
+  </g>
+  <g class="chip-b" filter="url(#csh)">
+    <rect x="168" y="188" width="94" height="52" rx="16" fill="url(#funnelBot)" stroke="#FFFFFF" stroke-opacity="0.55" stroke-width="1.5"/>
+    <circle cx="192" cy="214" r="12" fill="#FFFFFF" fill-opacity="0.22"/>
+    <path d="m187 215 4-4 3 3 5-6" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="211" y="205" width="38" height="7" rx="3.5" fill="#FFFFFF"/>
+    <rect x="211" y="218" width="26" height="5.5" rx="2.75" fill="#EAE6FF"/>
+  </g>
+  <path d="M240 76l3-6 3 6 6 3-6 3-3 6-3-6-6-3 6-3Z" fill="#FFFFFF" stroke="#89C9E4" stroke-width="1.5"/>
+</svg>

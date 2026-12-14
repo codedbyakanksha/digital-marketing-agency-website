@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 280" fill="none">
+  <style>
+    .chip-a { transform-box: fill-box; transform-origin: center; animation: chipFloatA 5.2s ease-in-out infinite; }
+    .chip-b { transform-box: fill-box; transform-origin: center; animation: chipFloatB 5.8s ease-in-out -2.6s infinite; }
+    @keyframes chipFloatA { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+    @keyframes chipFloatB { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(5px); } }
+    @media (prefers-reduced-motion: reduce) { .chip-a, .chip-b { animation: none; } }
+  </style>
+  <defs>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#38BDF8" stop-opacity="0.28"/><stop offset="60%" stop-color="#8B7CF6" stop-opacity="0.14"/><stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/></radialGradient>
+    <linearGradient id="extrude" x1="48" y1="68" x2="236" y2="232" gradientUnits="userSpaceOnUse"><stop stop-color="#9BD3EC"/><stop offset="1" stop-color="#B9B2F4"/></linearGradient>
+    <linearGradient id="card" x1="44" y1="50" x2="226" y2="224" gradientUnits="userSpaceOnUse"><stop stop-color="#FFFFFF"/><stop offset="0.58" stop-color="#F2FAFF"/><stop offset="1" stop-color="#EEECFF"/></linearGradient>
+    <linearGradient id="cup" x1="100" y1="80" x2="170" y2="165" gradientUnits="userSpaceOnUse"><stop stop-color="#38BDF8"/><stop offset="0.5" stop-color="#3D75D4"/><stop offset="1" stop-color="#8B7CF6"/></linearGradient>
+    <filter id="sh" x="16" y="30" width="248" height="230" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB"><feDropShadow dx="0" dy="16" stdDeviation="13" flood-color="#1A4F75" flood-opacity="0.16"/></filter>
+    <filter id="csh" x="0" y="0" width="280" height="280" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB"><feDropShadow dx="0" dy="9" stdDeviation="7" flood-color="#1B4D74" flood-opacity="0.16"/></filter>
+  </defs>
+  <circle cx="140" cy="142" r="118" fill="url(#glow)"/>
+  <g filter="url(#sh)" transform="rotate(-4 140 142)">
+    <rect x="47" y="64" width="186" height="162" rx="26" fill="url(#extrude)"/>
+    <rect x="40" y="54" width="186" height="162" rx="26" fill="url(#card)" stroke="#FFFFFF" stroke-width="2.5"/>
+    <!-- 3D Trophy / Verified Case Milestone -->
+    <path d="M98 96H82c0 18 8 28 18 30m66-30h16c0 18-8 28-18 30" stroke="#78BBE2" stroke-width="6" stroke-linecap="round"/>
+    <path d="M98 84h70v32c0 20-15 34-35 34s-35-14-35-34V84Z" fill="url(#cup)" stroke="#FFFFFF" stroke-width="2.5"/>
+    <rect x="126" y="148" width="14" height="22" fill="#3D75D4"/>
+    <rect x="106" y="168" width="54" height="14" rx="7" fill="#172B3A"/>
+    <path d="m133 102 3 6.5 7 1-5 4.8 1.2 7-6.2-3.3-6.2 3.3 1.2-7-5-4.8 7-1 3-6.5Z" fill="#FFFFFF"/>
+  </g>
+  <g class="chip-a" filter="url(#csh)">
+    <rect x="168" y="26" width="90" height="48" rx="16" fill="#FFFFFF" stroke="#D9ECFA" stroke-width="1.5"/>
+    <circle cx="192" cy="50" r="13" fill="#ECFDF5"/>
+    <path d="m187 50 3.5 3.5 6.5-7" stroke="#0D9488" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="212" y="41" width="34" height="6.5" rx="3.25" fill="#172B3A"/>
+    <rect x="212" y="53" width="22" height="5" rx="2.5" fill="#82B0D0"/>
+  </g>
+  <g class="chip-b" filter="url(#csh)">
+    <rect x="18" y="188" width="96" height="52" rx="16" fill="url(#cup)" stroke="#FFFFFF" stroke-opacity="0.55" stroke-width="1.5"/>
+    <path d="m34 218 8-8 6 4 10-10" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="66" y="205" width="36" height="7" rx="3.5" fill="#FFFFFF"/>
+    <rect x="66" y="218" width="24" height="5.5" rx="2.75" fill="#EAE6FF"/>
+  </g>
+</svg>

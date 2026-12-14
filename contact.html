@@ -8,9 +8,9 @@
   <title>Contact — Business Doctor</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-  <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"></noscript>
   <link rel="preload" as="image" href="assets/images/contact-illustration.jpg" imagesrcset="assets/images/contact-illustration-sm.jpg 540w, assets/images/contact-illustration.jpg 960w" imagesizes="(max-width: 900px) 92vw, 46vw" fetchpriority="high">
   <link rel="stylesheet" href="assets/css/site.css">
   <script defer src="assets/js/site.js"></script>
@@ -18,6 +18,11 @@
 <body id="top" data-page="contact">
   <div class="preloader" aria-hidden="true"><a class="brand brand-loader" href="index.html"><span class="brand-mark" aria-hidden="true">BD</span><span class="brand-name">BUSINESS DOCTOR</span></a><span class="loader-track"><i></i></span></div>
   <div class="scroll-progress" aria-hidden="true"></div>
+  <div class="site-ambient-bg" aria-hidden="true">
+    <span class="site-ambient-dots"></span>
+    <span class="site-ambient-orb site-ambient-orb-a"></span>
+    <span class="site-ambient-orb site-ambient-orb-b"></span>
+  </div>
   <!-- TOP CONTACT & ANNOUNCEMENT BAR -->
   <div class="top-bar" role="region" aria-label="Contact and promotional announcement">
     <div class="top-bar-inner">
@@ -128,6 +133,13 @@
   </header>
   <main>
     <section class="page-hero contact-page-hero page-hero-split">
+      <div class="hero-atmosphere hero-atmosphere-subtle" aria-hidden="true">
+        <span class="hero-particles"></span>
+        <span class="hero-glow-blue"></span>
+        <span class="hero-glow-lavender"></span>
+        <span class="hero-wave hero-wave-one"></span>
+        <span class="hero-wave hero-wave-two"></span>
+      </div>
       <div class="page-hero-copy">
         <div class="section-kicker reveal-up"><span>01</span><span class="kicker-rule"></span><span>Contact</span></div>
         <h1 class="page-title split-lines">Have a good<br><em>one in mind?</em></h1>
@@ -145,16 +157,29 @@
         <span class="page-aside-orb page-aside-orb-lavender" aria-hidden="true"></span>
       </div>
     </section>
-    <section class="section contact-section" id="contact-enquiry-form">
-      <div class="section-header reveal-up">
-        <div class="section-kicker"><span>02</span><span class="kicker-rule"></span><span>Say hello</span></div>
-        <h2 class="display-heading">Good things<br>start <em>here.</em></h2>
-        <p class="body-large">Share your website URL, current business challenges, and primary goals below. Once we receive your enquiry, our team reviews your digital footprint and schedules a focused discovery call to recommend the right growth roadmap.</p>
+    <section class="section section-has-showcase contact-section bg-ambient-waves" id="contact-enquiry-form">
+      <div class="ambient-wave-layer" aria-hidden="true"><span class="ambient-wave-shape wave-top"></span><span class="ambient-wave-shape wave-bottom"></span></div>
+      <div class="section-stage-ambient" aria-hidden="true">
+        <span class="stage-orb stage-orb-left"></span>
+        <span class="stage-orb stage-orb-right"></span>
+      </div>
+      <div class="section-header-showcase">
+        <div class="header-visual-3d header-visual-left reveal-up" aria-hidden="true">
+          <div class="header-visual-stage"><img src="assets/images/3d/contact-support.svg" width="280" height="280" loading="lazy" decoding="async" alt=""></div>
+        </div>
+        <div class="section-header reveal-up">
+          <div class="section-kicker"><span>02</span><span class="kicker-rule"></span><span>Say hello</span></div>
+          <h2 class="display-heading">Good things<br>start <em>here.</em></h2>
+          <p class="body-large">Share your website URL, current business challenges, and primary goals below. Once we receive your enquiry, our team reviews your digital footprint and schedules a focused discovery call to recommend the right growth roadmap.</p>
+        </div>
+        <div class="header-visual-3d header-visual-right reveal-up" aria-hidden="true">
+          <div class="header-visual-stage"><img src="assets/images/3d/team-collaboration.svg" width="280" height="280" loading="lazy" decoding="async" alt=""></div>
+        </div>
       </div>
       <div class="contact-layout">
         <div class="contact-details reveal-up">
-          <div class="contact-detail-block"><span>EMAIL</span><a href="mailto:hello@example.com">hello@example.com ↗</a></div>
-          <div class="contact-detail-block"><span>LOCATION</span><p>Delhi NCR, India · Serving Clients Globally</p></div>
+          <div class="contact-detail-block"><span><span class="contact-detail-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></span>EMAIL</span><a href="mailto:hello@example.com">hello@example.com ↗</a></div>
+          <div class="contact-detail-block"><span><span class="contact-detail-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg></span>LOCATION</span><p>Delhi NCR, India · Serving Clients Globally</p></div>
           <div class="contact-socials"><a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram placeholder">IG ↗</a><a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn placeholder">IN ↗</a></div>
           <div class="contact-side-visual tilt-card">
             <img src="assets/images/strategy-growth.jpg" width="960" height="720" loading="lazy" decoding="async" alt="Business Doctor senior strategists consulting on a digital roadmap">
@@ -173,11 +198,24 @@
       </div>
     </section>
 
-    <section class="section faq-section section-tint" id="faq">
-      <div class="section-header">
-        <p class="section-kicker reveal-up">CONTACT · FAQS</p>
-        <h2 class="display-heading heading-gradient reveal-up">Before You Reach Out</h2>
-        <p class="body-large faq-intro reveal-up">Helpful answers on response times, discovery consultations, project pricing, and what to include in your inquiry.</p>
+    <section class="section section-has-showcase faq-section section-tint" id="faq">
+      <div class="section-stage-ambient" aria-hidden="true">
+        <span class="stage-orb stage-orb-left"></span>
+        <span class="stage-orb stage-orb-right"></span>
+        <span class="stage-mesh"></span>
+      </div>
+      <div class="section-header-showcase">
+        <div class="header-visual-3d header-visual-left reveal-up" aria-hidden="true">
+          <div class="header-visual-stage"><img src="assets/images/3d/faq-guidance.svg" width="280" height="280" loading="lazy" decoding="async" alt=""></div>
+        </div>
+        <div class="section-header">
+          <p class="section-kicker reveal-up">CONTACT · FAQS</p>
+          <h2 class="display-heading heading-gradient reveal-up">Before You Reach Out</h2>
+          <p class="body-large faq-intro reveal-up">Helpful answers on response times, discovery consultations, project pricing, and what to include in your inquiry.</p>
+        </div>
+        <div class="header-visual-3d header-visual-right reveal-up" aria-hidden="true">
+          <div class="header-visual-stage"><img src="assets/images/3d/strategy-compass.svg" width="280" height="280" loading="lazy" decoding="async" alt=""></div>
+        </div>
       </div>
       <div class="faq-layout">
         <div class="faq-intro-col">
@@ -229,7 +267,7 @@
       </div>
     </section>
 
-    <section class="contact-map"><span class="map-grid"></span><div class="map-pin">BD</div><span class="map-caption">Delhi NCR, India · Serving Clients Worldwide</span></section>
+    <section class="contact-map bg-ambient-glow"><span class="map-grid"></span><div class="map-pin">BD</div><span class="map-caption">Delhi NCR, India · Serving Clients Worldwide</span></section>
   </main>
 
   <!-- SESSION PROJECT ENQUIRY POPUP -->

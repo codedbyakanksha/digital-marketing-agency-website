@@ -9,9 +9,9 @@
   <link rel="canonical" href="website-development.html">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-  <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"></noscript>
   <link rel="preload" as="image" href="assets/images/services/web-development-3d.jpg" fetchpriority="high">
   <link rel="stylesheet" href="assets/css/site.css">
   <script defer src="assets/js/site.js"></script>
@@ -112,6 +112,11 @@
 <body id="top" data-page="services" data-service-slug="website-development">
   <div class="preloader" aria-hidden="true"><a class="brand brand-loader" href="index.html"><span class="brand-mark" aria-hidden="true">BD</span><span class="brand-name">BUSINESS DOCTOR</span></a><span class="loader-track"><i></i></span></div>
   <div class="scroll-progress" aria-hidden="true"></div>
+  <div class="site-ambient-bg" aria-hidden="true">
+    <span class="site-ambient-dots"></span>
+    <span class="site-ambient-orb site-ambient-orb-a"></span>
+    <span class="site-ambient-orb site-ambient-orb-b"></span>
+  </div>
   <!-- TOP CONTACT & ANNOUNCEMENT BAR -->
   <div class="top-bar" role="region" aria-label="Contact and promotional announcement">
     <div class="top-bar-inner">
@@ -222,6 +227,13 @@
   </header>
   <main>
     <section class="page-hero service-detail-hero page-hero-split">
+      <div class="hero-atmosphere hero-atmosphere-subtle" aria-hidden="true">
+        <span class="hero-particles"></span>
+        <span class="hero-glow-blue"></span>
+        <span class="hero-glow-lavender"></span>
+        <span class="hero-wave hero-wave-one"></span>
+        <span class="hero-wave hero-wave-two"></span>
+      </div>
       <div class="page-hero-copy">
         <nav class="breadcrumbs" aria-label="Breadcrumb">
           <a href="index.html">Home</a>
@@ -250,87 +262,153 @@
     <section class="section section-tint">
       <div class="service-two-col">
         <div class="service-card-panel reveal-up">
-          <p class="section-kicker">OVERVIEW</p>
+          <div class="service-panel-head"><p class="section-kicker">OVERVIEW</p><span class="card-icon-circle is-sm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></span></div>
           <h2>What Is Custom Website Development?</h2>
           <p>Custom website development turns your online presence into a fast, secure, mobile-first digital platform architected specifically around your services, buyer journey, and internal workflows. Instead of stacking heavy generic templates, we engineer clean codebases built for long-term scalability and seamless marketing integrations.</p>
         </div>
         <div class="service-card-panel reveal-up">
-          <p class="section-kicker">BUSINESS IMPACT</p>
+          <div class="service-panel-head"><p class="section-kicker">BUSINESS IMPACT</p><span class="card-icon-circle is-sm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg></span></div>
           <h2>Why Modern Web Engineering Matters</h2>
           <p>Slow, bloated websites push mobile visitors away before your offer even finishes loading—quietly hurting both organic search rankings and paid ad efficiency. Clean web engineering ensures every visit feels effortless, builds immediate credibility, and guides prospects smoothly toward enquiry or checkout.</p>
         </div>
       </div>
     </section>
 
-    <section class="section">
-      <div class="section-header">
+    <section class="section section-has-showcase bg-ambient-particles">
+      <div class="section-stage-ambient" aria-hidden="true">
+        <span class="stage-orb stage-orb-left"></span>
+        <span class="stage-orb stage-orb-right"></span>
+        <span class="stage-mesh"></span>
+      </div>
+      <div class="section-header-showcase">
+        <div class="header-visual-3d header-visual-left reveal-up" aria-hidden="true">
+          <div class="header-visual-stage"><img src="assets/images/3d/diagnosis-prescription.svg" width="280" height="280" loading="lazy" decoding="async" alt=""></div>
+        </div>
+        <div class="section-header">
         <p class="section-kicker reveal-up">CHALLENGES SOLVED</p>
         <h2 class="display-heading reveal-up">Problems This Service Solves</h2>
         <p class="body-large reveal-up">Eliminating slow templates, mobile layout friction, and fragile plugins that cost you leads.</p>
       </div>
+        <div class="header-visual-3d header-visual-right reveal-up" aria-hidden="true">
+          <div class="header-visual-stage"><img src="assets/images/3d/web-engineering.svg" width="280" height="280" loading="lazy" decoding="async" alt=""></div>
+        </div>
+      </div>
       <div class="service-problems-grid">
-          <article class="service-box-item reveal-up"><span class="service-box-num">01</span><h3>Sluggish Page Load Times</h3><p><strong>Challenge &amp; Impact:</strong> Heavy themes and dozens of conflicting plugins slow down mobile browsing, raising bounce rates and lowering ad Quality Scores. <strong>Our Solution:</strong> We build lean HTML5, JavaScript, and PHP 8+ architectures tuned for sub-second Core Web Vitals.</p></article>
-          <article class="service-box-item reveal-up"><span class="service-box-num">02</span><h3>Broken Mobile Layouts</h3><p><strong>Challenge &amp; Impact:</strong> Cramped buttons, awkward text wrapping, and horizontal scrolling erode buyer trust on smartphones and tablets. <strong>Our Solution:</strong> Every interface is engineered mobile-first and tested cleanly across desktop, tablet, and phone viewports.</p></article>
-          <article class="service-box-item reveal-up"><span class="service-box-num">03</span><h3>Disconnected Lead Workflows</h3><p><strong>Challenge &amp; Impact:</strong> Enquiry forms and bookings sit isolated without proper tracking or CRM routing, delaying sales follow-up. <strong>Our Solution:</strong> We connect forms cleanly to email, CRM pipelines, and GA4 conversion events.</p></article>
-          <article class="service-box-item reveal-up"><span class="service-box-num">04</span><h3>Security &amp; Maintenance Risks</h3><p><strong>Challenge &amp; Impact:</strong> Outdated third-party add-ons and messy legacy codebases create vulnerabilities and unexpected downtime. <strong>Our Solution:</strong> Clean, minimal-dependency engineering keeps your site secure, stable, and straightforward to maintain.</p></article>
+          <article class="service-box-item reveal-up"><div class="card-badge-row"><span class="service-box-num">01</span><span class="card-icon-circle is-sm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/></svg></span></div><h3>Sluggish Page Load Times</h3><p><strong>Challenge &amp; Impact:</strong> Heavy themes and dozens of conflicting plugins slow down mobile browsing, raising bounce rates and lowering ad Quality Scores. <strong>Our Solution:</strong> We build lean HTML5, JavaScript, and PHP 8+ architectures tuned for sub-second Core Web Vitals.</p></article>
+          <article class="service-box-item reveal-up"><div class="card-badge-row"><span class="service-box-num">02</span><span class="card-icon-circle is-sm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/></svg></span></div><h3>Broken Mobile Layouts</h3><p><strong>Challenge &amp; Impact:</strong> Cramped buttons, awkward text wrapping, and horizontal scrolling erode buyer trust on smartphones and tablets. <strong>Our Solution:</strong> Every interface is engineered mobile-first and tested cleanly across desktop, tablet, and phone viewports.</p></article>
+          <article class="service-box-item reveal-up"><div class="card-badge-row"><span class="service-box-num">03</span><span class="card-icon-circle is-sm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4.1 12 6"/><path d="m5.1 8-2.9-.8"/><path d="m6 12-1.9 2"/><path d="M7.2 2.2 8 5.1"/><path d="M9.037 9.69a.498.498 0 0 1 .653-.653l11 4.5a.5.5 0 0 1-.074.949l-4.349 1.041a1 1 0 0 0-.74.739l-1.04 4.35a.5.5 0 0 1-.95.074z"/></svg></span></div><h3>Disconnected Lead Workflows</h3><p><strong>Challenge &amp; Impact:</strong> Enquiry forms and bookings sit isolated without proper tracking or CRM routing, delaying sales follow-up. <strong>Our Solution:</strong> We connect forms cleanly to email, CRM pipelines, and GA4 conversion events.</p></article>
+          <article class="service-box-item reveal-up"><div class="card-badge-row"><span class="service-box-num">04</span><span class="card-icon-circle is-sm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg></span></div><h3>Security &amp; Maintenance Risks</h3><p><strong>Challenge &amp; Impact:</strong> Outdated third-party add-ons and messy legacy codebases create vulnerabilities and unexpected downtime. <strong>Our Solution:</strong> Clean, minimal-dependency engineering keeps your site secure, stable, and straightforward to maintain.</p></article>
       </div>
       <div class="section-cta-center reveal-up">
         <a class="bd-cta-btn magnetic" href="#service-enquiry">Explore Solutions <span class="btn-arrow" aria-hidden="true">↓</span></a>
       </div>
     </section>
 
-    <section class="section section-tint">
-      <div class="section-header">
+    <section class="section section-has-showcase section-tint">
+      <div class="section-stage-ambient" aria-hidden="true">
+        <span class="stage-orb stage-orb-left"></span>
+        <span class="stage-orb stage-orb-right"></span>
+        <span class="stage-mesh"></span>
+      </div>
+      <div class="section-header-showcase">
+        <div class="header-visual-3d header-visual-left reveal-up" aria-hidden="true">
+          <div class="header-visual-stage"><img src="assets/images/3d/web-engineering.svg" width="280" height="280" loading="lazy" decoding="async" alt=""></div>
+        </div>
+        <div class="section-header">
         <p class="section-kicker reveal-up">SCOPE &amp; DELIVERABLES</p>
         <h2 class="display-heading heading-gradient reveal-up">Services &amp; Features Included</h2>
         <p class="body-large reveal-up">Purpose-built web architecture engineered for speed, responsive usability, and SEO performance.</p>
       </div>
+        <div class="header-visual-3d header-visual-right reveal-up" aria-hidden="true">
+          <div class="header-visual-stage"><img src="assets/images/3d/unified-platform.svg" width="280" height="280" loading="lazy" decoding="async" alt=""></div>
+        </div>
+      </div>
       <div class="service-features-grid">
-          <article class="service-box-item reveal-up"><span class="service-box-num">01</span><h3>Custom Responsive Architecture</h3><p>Clean HTML5, CSS3, and modular vanilla JavaScript or PHP 8+ builds tailored to every screen size.</p></article>
-          <article class="service-box-item reveal-up"><span class="service-box-num">02</span><h3>Core Web Vitals Optimization</h3><p>Asset compression, responsive images, clean script loading, and layout stability to prevent shifts.</p></article>
-          <article class="service-box-item reveal-up"><span class="service-box-num">03</span><h3>Conversion-Focused User Flows</h3><p>Clear navigation, service architecture, trust signals, and intuitive inquiry forms built to convert.</p></article>
-          <article class="service-box-item reveal-up"><span class="service-box-num">04</span><h3>CMS &amp; E-Commerce Builds</h3><p>Custom WordPress, Shopify, or bespoke backend solutions depending on your team&#39;s editing needs.</p></article>
-          <article class="service-box-item reveal-up"><span class="service-box-num">05</span><h3>CRM &amp; API Integrations</h3><p>Connecting lead forms, analytics, email tools, and third-party services smoothly.</p></article>
-          <article class="service-box-item reveal-up"><span class="service-box-num">06</span><h3>Technical SEO Foundation</h3><p>Semantic headings, clean URLs, schema support, and fast server responses baked in from day one.</p></article>
+          <article class="service-box-item reveal-up"><div class="card-badge-row"><span class="service-box-num">01</span><span class="card-icon-circle is-sm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/></svg></span></div><h3>Custom Responsive Architecture</h3><p>Clean HTML5, CSS3, and modular vanilla JavaScript or PHP 8+ builds tailored to every screen size.</p></article>
+          <article class="service-box-item reveal-up"><div class="card-badge-row"><span class="service-box-num">02</span><span class="card-icon-circle is-sm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/></svg></span></div><h3>Core Web Vitals Optimization</h3><p>Asset compression, responsive images, clean script loading, and layout stability to prevent shifts.</p></article>
+          <article class="service-box-item reveal-up"><div class="card-badge-row"><span class="service-box-num">03</span><span class="card-icon-circle is-sm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></span></div><h3>Conversion-Focused User Flows</h3><p>Clear navigation, service architecture, trust signals, and intuitive inquiry forms built to convert.</p></article>
+          <article class="service-box-item reveal-up"><div class="card-badge-row"><span class="service-box-num">04</span><span class="card-icon-circle is-sm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m18 16 4-4-4-4"/><path d="m6 8-4 4 4 4"/><path d="m14.5 4-5 16"/></svg></span></div><h3>CMS &amp; E-Commerce Builds</h3><p>Custom WordPress, Shopify, or bespoke backend solutions depending on your team&#39;s editing needs.</p></article>
+          <article class="service-box-item reveal-up"><div class="card-badge-row"><span class="service-box-num">05</span><span class="card-icon-circle is-sm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m18 16 4-4-4-4"/><path d="m6 8-4 4 4 4"/><path d="m14.5 4-5 16"/></svg></span></div><h3>CRM &amp; API Integrations</h3><p>Connecting lead forms, analytics, email tools, and third-party services smoothly.</p></article>
+          <article class="service-box-item reveal-up"><div class="card-badge-row"><span class="service-box-num">06</span><span class="card-icon-circle is-sm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></span></div><h3>Technical SEO Foundation</h3><p>Semantic headings, clean URLs, schema support, and fast server responses baked in from day one.</p></article>
       </div>
     </section>
 
-    <section class="section">
-      <div class="section-header">
+    <section class="section section-has-showcase bg-ambient-waves">
+      <div class="ambient-wave-layer" aria-hidden="true"><span class="ambient-wave-shape wave-top"></span><span class="ambient-wave-shape wave-bottom"></span></div>
+      <div class="section-stage-ambient" aria-hidden="true">
+        <span class="stage-orb stage-orb-left"></span>
+        <span class="stage-orb stage-orb-right"></span>
+        <span class="stage-mesh"></span>
+      </div>
+      <div class="section-header-showcase">
+        <div class="header-visual-3d header-visual-left reveal-up" aria-hidden="true">
+          <div class="header-visual-stage"><img src="assets/images/3d/strategy-compass.svg" width="280" height="280" loading="lazy" decoding="async" alt=""></div>
+        </div>
+        <div class="section-header">
         <p class="section-kicker reveal-up">EXECUTION FRAMEWORK</p>
         <h2 class="display-heading reveal-up">Our Working Process</h2>
         <p class="body-large reveal-up">Structured engineering milestones from information architecture through full QA launch.</p>
       </div>
+        <div class="header-visual-3d header-visual-right reveal-up" aria-hidden="true">
+          <div class="header-visual-stage"><img src="assets/images/3d/web-engineering.svg" width="280" height="280" loading="lazy" decoding="async" alt=""></div>
+        </div>
+      </div>
       <div class="service-steps-grid">
-          <article class="service-box-item reveal-up"><span class="service-box-num">STEP 01</span><h3>Requirements &amp; Architecture</h3><p>Define sitemap, user flows, technical stack, and required integrations around your business goals.</p></article>
-          <article class="service-box-item reveal-up"><span class="service-box-num">STEP 02</span><h3>UI Structure &amp; Prototyping</h3><p>Design clean page layouts, mobile breakpoints, and interactive components for review.</p></article>
-          <article class="service-box-item reveal-up"><span class="service-box-num">STEP 03</span><h3>Clean Full-Stack Build</h3><p>Develop semantic frontend and reliable backend functionality without unnecessary bloat.</p></article>
-          <article class="service-box-item reveal-up"><span class="service-box-num">STEP 04</span><h3>QA Testing &amp; Launch</h3><p>Verify cross-browser responsiveness, speed benchmarks, form routing, and SEO redirects before launch.</p></article>
+          <article class="service-box-item reveal-up"><div class="card-badge-row"><span class="service-box-num">STEP 01</span><span class="card-icon-circle is-sm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 11 2 2 4-4"/><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></span></div><h3>Requirements &amp; Architecture</h3><p>Define sitemap, user flows, technical stack, and required integrations around your business goals.</p></article>
+          <article class="service-box-item reveal-up"><div class="card-badge-row"><span class="service-box-num">STEP 02</span><span class="card-icon-circle is-sm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg></span></div><h3>UI Structure &amp; Prototyping</h3><p>Design clean page layouts, mobile breakpoints, and interactive components for review.</p></article>
+          <article class="service-box-item reveal-up"><div class="card-badge-row"><span class="service-box-num">STEP 03</span><span class="card-icon-circle is-sm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></svg></span></div><h3>Clean Full-Stack Build</h3><p>Develop semantic frontend and reliable backend functionality without unnecessary bloat.</p></article>
+          <article class="service-box-item reveal-up"><div class="card-badge-row"><span class="service-box-num">STEP 04</span><span class="card-icon-circle is-sm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg></span></div><h3>QA Testing &amp; Launch</h3><p>Verify cross-browser responsiveness, speed benchmarks, form routing, and SEO redirects before launch.</p></article>
       </div>
       <div class="section-cta-center reveal-up">
         <a class="bd-cta-secondary magnetic" href="process.html">See How We Work <span class="btn-arrow" aria-hidden="true">→</span></a>
       </div>
     </section>
 
-    <section class="section section-tint">
-      <div class="section-header">
+    <section class="section section-has-showcase section-tint">
+      <div class="section-stage-ambient" aria-hidden="true">
+        <span class="stage-orb stage-orb-left"></span>
+        <span class="stage-orb stage-orb-right"></span>
+        <span class="stage-mesh"></span>
+      </div>
+      <div class="section-header-showcase">
+        <div class="header-visual-3d header-visual-left reveal-up" aria-hidden="true">
+          <div class="header-visual-stage"><img src="assets/images/3d/growth-rocket.svg" width="280" height="280" loading="lazy" decoding="async" alt=""></div>
+        </div>
+        <div class="section-header">
         <p class="section-kicker reveal-up">KEY OUTCOMES</p>
         <h2 class="display-heading reveal-up">Benefits for Your Business</h2>
         <p class="body-large reveal-up">Web platforms built to support faster load speeds, stronger search rankings, and higher conversions.</p>
       </div>
+        <div class="header-visual-3d header-visual-right reveal-up" aria-hidden="true">
+          <div class="header-visual-stage"><img src="assets/images/3d/case-results.svg" width="280" height="280" loading="lazy" decoding="async" alt=""></div>
+        </div>
+      </div>
       <div class="service-benefits-grid">
-          <article class="service-box-item reveal-up"><span class="service-box-num">01</span><h3>Faster First Impressions</h3><p>Snappy page loads keep visitors engaged and improve conversion efficiency from SEO and PPC.</p></article>
-          <article class="service-box-item reveal-up"><span class="service-box-num">02</span><h3>Mobile-First Usability</h3><p>Seamless navigation and readable typography across smartphones, tablets, and desktops.</p></article>
-          <article class="service-box-item reveal-up"><span class="service-box-num">03</span><h3>SEO-Ready Codebase</h3><p>Search engines crawl clean, semantic markup effortlessly compared to cluttered page builders.</p></article>
-          <article class="service-box-item reveal-up"><span class="service-box-num">04</span><h3>Scalable Foundation</h3><p>Add new service pages, landing funnels, or integrations cleanly as your business expands.</p></article>
+          <article class="service-box-item reveal-up"><div class="card-badge-row"><span class="service-box-num">01</span><span class="card-icon-circle is-sm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/></svg></span></div><h3>Faster First Impressions</h3><p>Snappy page loads keep visitors engaged and improve conversion efficiency from SEO and PPC.</p></article>
+          <article class="service-box-item reveal-up"><div class="card-badge-row"><span class="service-box-num">02</span><span class="card-icon-circle is-sm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/></svg></span></div><h3>Mobile-First Usability</h3><p>Seamless navigation and readable typography across smartphones, tablets, and desktops.</p></article>
+          <article class="service-box-item reveal-up"><div class="card-badge-row"><span class="service-box-num">03</span><span class="card-icon-circle is-sm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></span></div><h3>SEO-Ready Codebase</h3><p>Search engines crawl clean, semantic markup effortlessly compared to cluttered page builders.</p></article>
+          <article class="service-box-item reveal-up"><div class="card-badge-row"><span class="service-box-num">04</span><span class="card-icon-circle is-sm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m18 16 4-4-4-4"/><path d="m6 8-4 4 4 4"/><path d="m14.5 4-5 16"/></svg></span></div><h3>Scalable Foundation</h3><p>Add new service pages, landing funnels, or integrations cleanly as your business expands.</p></article>
       </div>
     </section>
 
-    <section class="section">
-      <div class="section-header">
+    <section class="section section-has-showcase bg-ambient-shapes">
+      <div class="section-stage-ambient" aria-hidden="true">
+        <span class="stage-orb stage-orb-left"></span>
+        <span class="stage-orb stage-orb-right"></span>
+        <span class="stage-mesh"></span>
+      </div>
+      <div class="section-header-showcase">
+        <div class="header-visual-3d header-visual-left reveal-up" aria-hidden="true">
+          <div class="header-visual-stage"><img src="assets/images/3d/web-engineering.svg" width="280" height="280" loading="lazy" decoding="async" alt=""></div>
+        </div>
+        <div class="section-header">
         <p class="section-kicker reveal-up">STACK &amp; PLATFORMS</p>
         <h2 class="display-heading reveal-up">Tools &amp; Technologies Used</h2>
         <p class="body-large reveal-up">Proven web technologies chosen for reliability, clean performance, and effortless scalability.</p>
+      </div>
+        <div class="header-visual-3d header-visual-right reveal-up" aria-hidden="true">
+          <div class="header-visual-stage"><img src="assets/images/3d/analytics-dashboard.svg" width="280" height="280" loading="lazy" decoding="async" alt=""></div>
+        </div>
       </div>
       <div class="service-tools-wrap">
         <span class="service-tool-pill reveal-up">HTML5 &amp; CSS3</span>
@@ -343,11 +421,24 @@
       </div>
     </section>
 
-    <section class="section section-tint">
-      <div class="section-header">
+    <section class="section section-has-showcase section-tint">
+      <div class="section-stage-ambient" aria-hidden="true">
+        <span class="stage-orb stage-orb-left"></span>
+        <span class="stage-orb stage-orb-right"></span>
+        <span class="stage-mesh"></span>
+      </div>
+      <div class="section-header-showcase">
+        <div class="header-visual-3d header-visual-left reveal-up" aria-hidden="true">
+          <div class="header-visual-stage"><img src="assets/images/3d/web-engineering.svg" width="280" height="280" loading="lazy" decoding="async" alt=""></div>
+        </div>
+        <div class="section-header">
         <p class="section-kicker reveal-up">DELIVERABLE FOCUS</p>
         <h2 class="display-heading reveal-up">Relevant Execution Focus Areas</h2>
         <p class="body-large reveal-up">Core web builds and performance modernizations tailored for growing brands.</p>
+      </div>
+        <div class="header-visual-3d header-visual-right reveal-up" aria-hidden="true">
+          <div class="header-visual-stage"><img src="assets/images/3d/ppc-funnel.svg" width="280" height="280" loading="lazy" decoding="async" alt=""></div>
+        </div>
       </div>
       <div class="service-showcase-grid">
           <article class="service-showcase-card tilt-card reveal-up">
@@ -369,28 +460,54 @@
       </div>
     </section>
 
-    <section class="section">
-      <div class="section-header">
+    <section class="section section-has-showcase bg-ambient-particles">
+      <div class="section-stage-ambient" aria-hidden="true">
+        <span class="stage-orb stage-orb-left"></span>
+        <span class="stage-orb stage-orb-right"></span>
+        <span class="stage-mesh"></span>
+      </div>
+      <div class="section-header-showcase">
+        <div class="header-visual-3d header-visual-left reveal-up" aria-hidden="true">
+          <div class="header-visual-stage"><img src="assets/images/3d/unified-platform.svg" width="280" height="280" loading="lazy" decoding="async" alt=""></div>
+        </div>
+        <div class="section-header">
         <p class="section-kicker reveal-up">THE BUSINESS DOCTOR DIFFERENCE</p>
         <h2 class="display-heading heading-gradient reveal-up">Why Choose Business Doctor</h2>
         <p class="body-large reveal-up">Marketing-aware engineers delivering clean code, full asset ownership, and integrated studio visuals.</p>
       </div>
+        <div class="header-visual-3d header-visual-right reveal-up" aria-hidden="true">
+          <div class="header-visual-stage"><img src="assets/images/3d/growth-rocket.svg" width="280" height="280" loading="lazy" decoding="async" alt=""></div>
+        </div>
+      </div>
       <div class="service-why-grid">
-          <article class="service-box-item reveal-up"><span class="service-box-num">01</span><h3>Zero Unnecessary Bloat</h3><p>We write clean, purposeful code instead of stacking dozens of conflicting third-party plugins.</p></article>
-          <article class="service-box-item reveal-up"><span class="service-box-num">02</span><h3>Marketing-Aligned Engineering</h3><p>Built with SEO structure, analytics tracking, and ad landing performance considered from the start.</p></article>
-          <article class="service-box-item reveal-up"><span class="service-box-num">03</span><h3>Transparent Ownership</h3><p>You receive full ownership of your website code, hosting access, and domain configuration.</p></article>
-          <article class="service-box-item reveal-up"><span class="service-box-num">04</span><h3>Integrated Creative Assets</h3><p>Our graphic designers and photographers supply crisp, properly sized visuals ready for the web.</p></article>
+          <article class="service-box-item reveal-up"><div class="card-badge-row"><span class="service-box-num">01</span><span class="card-icon-circle is-sm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg></span></div><h3>Zero Unnecessary Bloat</h3><p>We write clean, purposeful code instead of stacking dozens of conflicting third-party plugins.</p></article>
+          <article class="service-box-item reveal-up"><div class="card-badge-row"><span class="service-box-num">02</span><span class="card-icon-circle is-sm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m18 16 4-4-4-4"/><path d="m6 8-4 4 4 4"/><path d="m14.5 4-5 16"/></svg></span></div><h3>Marketing-Aligned Engineering</h3><p>Built with SEO structure, analytics tracking, and ad landing performance considered from the start.</p></article>
+          <article class="service-box-item reveal-up"><div class="card-badge-row"><span class="service-box-num">03</span><span class="card-icon-circle is-sm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg></span></div><h3>Transparent Ownership</h3><p>You receive full ownership of your website code, hosting access, and domain configuration.</p></article>
+          <article class="service-box-item reveal-up"><div class="card-badge-row"><span class="service-box-num">04</span><span class="card-icon-circle is-sm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg></span></div><h3>Integrated Creative Assets</h3><p>Our graphic designers and photographers supply crisp, properly sized visuals ready for the web.</p></article>
       </div>
       <div class="section-cta-center reveal-up">
         <a class="bd-cta-btn magnetic" href="#service-enquiry">Work With Us <span class="btn-arrow" aria-hidden="true">↗</span></a>
       </div>
     </section>
 
-    <section class="section faq-section section-tint" id="faq">
-      <div class="section-header">
+    <section class="section section-has-showcase faq-section section-tint" id="faq">
+      <div class="section-stage-ambient" aria-hidden="true">
+        <span class="stage-orb stage-orb-left"></span>
+        <span class="stage-orb stage-orb-right"></span>
+        <span class="stage-mesh"></span>
+      </div>
+      <div class="section-header-showcase">
+        <div class="header-visual-3d header-visual-left reveal-up" aria-hidden="true">
+          <div class="header-visual-stage"><img src="assets/images/3d/faq-guidance.svg" width="280" height="280" loading="lazy" decoding="async" alt=""></div>
+        </div>
+        <div class="section-header">
         <p class="section-kicker reveal-up">FREQUENTLY ASKED QUESTIONS</p>
         <h2 class="display-heading reveal-up">Common Questions About Website Development</h2>
         <p class="body-large faq-intro reveal-up">Clear answers on scope, deliverables, workflow, and how Business Doctor executes Website Development.</p>
+      </div>
+        <div class="header-visual-3d header-visual-right reveal-up" aria-hidden="true">
+          <div class="header-visual-stage"><img src="assets/images/3d/web-engineering.svg" width="280" height="280" loading="lazy" decoding="async" alt=""></div>
+        </div>
       </div>
       <div class="faq-layout">
         <div class="faq-intro-col">
@@ -443,11 +560,25 @@
       </div>
     </section>
 
-    <section class="section" id="service-enquiry">
-      <div class="section-header reveal-up">
+    <section class="section section-has-showcase bg-ambient-waves" id="service-enquiry">
+      <div class="ambient-wave-layer" aria-hidden="true"><span class="ambient-wave-shape wave-top"></span><span class="ambient-wave-shape wave-bottom"></span></div>
+      <div class="section-stage-ambient" aria-hidden="true">
+        <span class="stage-orb stage-orb-left"></span>
+        <span class="stage-orb stage-orb-right"></span>
+        <span class="stage-mesh"></span>
+      </div>
+      <div class="section-header-showcase">
+        <div class="header-visual-3d header-visual-left reveal-up" aria-hidden="true">
+          <div class="header-visual-stage"><img src="assets/images/3d/contact-support.svg" width="280" height="280" loading="lazy" decoding="async" alt=""></div>
+        </div>
+        <div class="section-header reveal-up">
         <p class="section-kicker">GET A FREE CONSULTATION</p>
         <h2 class="display-heading heading-gradient">Ready to Get Started With Website Development?</h2>
         <p class="body-large">Share your requirements below and our team will review your goals and recommend the right next step.</p>
+      </div>
+        <div class="header-visual-3d header-visual-right reveal-up" aria-hidden="true">
+          <div class="header-visual-stage"><img src="assets/images/3d/web-engineering.svg" width="280" height="280" loading="lazy" decoding="async" alt=""></div>
+        </div>
       </div>
       <div class="service-enquiry-wrap">
         <div class="service-enquiry-panel reveal-up">
@@ -496,26 +627,40 @@
       </div>
     </section>
 
-    <section class="section section-tint">
-      <div class="section-header">
+    <section class="section section-has-showcase section-tint">
+      <div class="section-stage-ambient" aria-hidden="true">
+        <span class="stage-orb stage-orb-left"></span>
+        <span class="stage-orb stage-orb-right"></span>
+        <span class="stage-mesh"></span>
+      </div>
+      <div class="section-header-showcase">
+        <div class="header-visual-3d header-visual-left reveal-up" aria-hidden="true">
+          <div class="header-visual-stage"><img src="assets/images/3d/unified-platform.svg" width="280" height="280" loading="lazy" decoding="async" alt=""></div>
+        </div>
+        <div class="section-header">
         <p class="section-kicker reveal-up">EXPLORE RELATED SERVICES</p>
         <h2 class="display-heading reveal-up">Complementary Capabilities</h2>
+        <p class="body-large reveal-up">Pair this capability with integrated search, paid media, web engineering, and creative production across one connected growth roadmap.</p>
+      </div>
+        <div class="header-visual-3d header-visual-right reveal-up" aria-hidden="true">
+          <div class="header-visual-stage"><img src="assets/images/3d/search-ranking.svg" width="280" height="280" loading="lazy" decoding="async" alt=""></div>
+        </div>
       </div>
       <div class="related-services-grid">
           <a class="related-service-card tilt-card reveal-up" href="seo-services.html">
-            <span>Organic Search</span>
+            <div class="related-service-head"><span>Organic Search</span><span class="card-icon-circle is-sm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></span></div>
             <h3>SEO Services</h3>
             <p>Pair your fast new website with technical and keyword SEO to attract organic traffic.</p>
             <strong>Explore SEO Services <span aria-hidden="true">↗</span></strong>
           </a>
           <a class="related-service-card tilt-card reveal-up" href="ecommerce-management.html">
-            <span>Online Stores</span>
+            <div class="related-service-head"><span>Online Stores</span><span class="card-icon-circle is-sm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg></span></div>
             <h3>E-Commerce Management</h3>
             <p>Scale Shopify, Amazon, and Flipkart storefronts with conversion optimization.</p>
             <strong>Explore E-Commerce Management <span aria-hidden="true">↗</span></strong>
           </a>
           <a class="related-service-card tilt-card reveal-up" href="graphic-design.html">
-            <span>Visual Identity</span>
+            <div class="related-service-head"><span>Visual Identity</span><span class="card-icon-circle is-sm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg></span></div>
             <h3>Graphic Design</h3>
             <p>Establish cohesive UI visuals, icons, and brand guidelines for your new site.</p>
             <strong>Explore Graphic Design <span aria-hidden="true">↗</span></strong>

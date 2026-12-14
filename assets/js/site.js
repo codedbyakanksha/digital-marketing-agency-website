@@ -175,7 +175,13 @@
     if (currentPageLink) currentPageLink.setAttribute("aria-current", "page");
   }
 
-  // 3. Scroll Progress, Sticky Elevation & Scroll Parallax
+  // 3. Scroll Progress, Sticky Elevation & Subtle Scroll Parallax
+  const autoParallaxTargets = document.querySelectorAll(".page-hero-aside, .faq-intro-col");
+  autoParallaxTargets.forEach((el) => {
+    if (!el.hasAttribute("data-parallax")) el.dataset.parallax = "0.028";
+  });
+  const allParallaxItems = document.querySelectorAll("[data-parallax]");
+
   let scrollTicking = false;
   const updateScroll = () => {
     const scrollable = document.documentElement.scrollHeight - window.innerHeight;
@@ -184,11 +190,16 @@
     if (siteHeader) siteHeader.classList.toggle("is-scrolled", window.scrollY > 18);
 
     if (!reducedMotion && window.scrollY > 0) {
-      parallaxItems.forEach((item) => {
+      allParallaxItems.forEach((item) => {
         const bounds = item.getBoundingClientRect();
         const speed = Number(item.dataset.parallax) || 0;
-        const offset = (bounds.top + bounds.height / 2 - window.innerHeight / 2) * speed;
-        item.style.transform = `translate3d(0, ${-offset}px, 0)`;
+        const rawOffset = (bounds.top + bounds.height / 2 - window.innerHeight / 2) * speed;
+        const offset = Math.max(-16, Math.min(16, rawOffset));
+        item.style.transform = `translate3d(0, ${-offset.toFixed(2)}px, 0)`;
+      });
+    } else if (window.scrollY === 0) {
+      allParallaxItems.forEach((item) => {
+        if (item.style.transform) item.style.transform = "";
       });
     }
     scrollTicking = false;
@@ -257,8 +268,13 @@
     });
   }
 
-  // 5. Scroll Reveal (Intersection Observer + viewport sweep)
-  const revealItems = document.querySelectorAll(".reveal-up, .image-reveal");
+  // 5. Scroll Reveal (Fade-Up, Slide-In Text, Staggered Cards & Image Reveals)
+  document.querySelectorAll(".intro-copy-col .reveal-up, .transformation-copy .reveal-up, .contact-details.reveal-up, .blog-feature-copy").forEach((el) => {
+    if (!el.classList.contains("reveal-slide-left")) {
+      el.classList.add("reveal-slide-left");
+    }
+  });
+  const revealItems = document.querySelectorAll(".reveal-up, .reveal-slide-left, .reveal-slide-right, .image-reveal");
   const revealVisibleNow = () => {
     const viewBottom = window.innerHeight + 140;
     revealItems.forEach((item) => {
@@ -275,6 +291,9 @@
       entries.forEach((entry) => {
         if (entry.isIntersecting) {
           entry.target.classList.add("is-visible");
+          window.setTimeout(() => {
+            if (entry.target.style.transitionDelay) entry.target.style.transitionDelay = "";
+          }, 800);
           observer.unobserve(entry.target);
         }
       });
@@ -282,9 +301,11 @@
 
     revealItems.forEach((item) => {
       const parent = item.parentElement;
-      if (parent && item.classList.contains("reveal-up")) {
-        const siblings = Array.from(parent.children).filter((child) => child.classList.contains("reveal-up"));
-        item.style.transitionDelay = `${Math.min(Math.max(siblings.indexOf(item), 0), 5) * 55}ms`;
+      if (parent && (item.classList.contains("reveal-up") || item.classList.contains("reveal-slide-left"))) {
+        const siblings = Array.from(parent.children).filter((child) =>
+          child.classList.contains("reveal-up") || child.classList.contains("reveal-slide-left")
+        );
+        item.style.transitionDelay = `${Math.min(Math.max(siblings.indexOf(item), 0), 6) * 65}ms`;
       }
       revealObserver.observe(item);
     });
@@ -297,36 +318,52 @@
 
   // 6. Animated Statistics Counters
   const counters = document.querySelectorAll("[data-count]");
-  if ("IntersectionObserver" in window && counters.length) {
-    const counterObserver = new IntersectionObserver((entries, observer) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        const element = entry.target;
-        const target = Number(element.dataset.count);
-        const currentText = element.textContent.trim();
-        const prefix = element.dataset.countPrefix || "";
-        const suffix = element.dataset.countSuffix || "";
-        const decimals = Number(element.dataset.countDecimals) || 0;
-        const digits = /^\d+$/.test(currentText) ? currentText.length : 0;
-        const formatCount = (value) => `${prefix}${Number(value).toFixed(decimals).padStart(digits, "0")}${suffix}`;
+  if (counters.length) {
+    const runCounter = (element) => {
+      if (element.dataset.counted === "1") return;
+      element.dataset.counted = "1";
+      const target = Number(element.dataset.count);
+      const currentText = element.textContent.trim();
+      const prefix = element.dataset.countPrefix || "";
+      const suffix = element.dataset.countSuffix || "";
+      const decimals = Number(element.dataset.countDecimals) || 0;
+      const digits = /^\d+$/.test(currentText) ? currentText.length : 0;
+      const formatCount = (value) => `${prefix}${Number(value).toFixed(decimals).padStart(digits, "0")}${suffix}`;
 
-        if (!Number.isFinite(target) || reducedMotion) {
-          element.textContent = Number.isFinite(target) ? formatCount(target) : element.dataset.count;
-        } else {
-          const startedAt = performance.now();
-          const duration = 1150;
-          const animate = (now) => {
-            const p = Math.min((now - startedAt) / duration, 1);
-            const eased = 1 - Math.pow(1 - p, 3);
-            element.textContent = formatCount(target * eased);
-            if (p < 1) window.requestAnimationFrame(animate);
-          };
+      if (!Number.isFinite(target) || reducedMotion) {
+        element.textContent = Number.isFinite(target) ? formatCount(target) : element.dataset.count;
+        element.classList.add("is-counted");
+        return;
+      }
+
+      const startedAt = performance.now();
+      const duration = 1280;
+      const animate = (now) => {
+        const p = Math.min((now - startedAt) / duration, 1);
+        const eased = 1 - Math.pow(1 - p, 4);
+        element.textContent = formatCount(target * eased);
+        if (p < 1) {
           window.requestAnimationFrame(animate);
+        } else {
+          element.textContent = formatCount(target);
+          element.classList.add("is-counted");
         }
-        observer.unobserve(element);
-      });
-    }, { threshold: 0.5 });
-    counters.forEach((counter) => counterObserver.observe(counter));
+      };
+      window.requestAnimationFrame(animate);
+    };
+
+    if ("IntersectionObserver" in window) {
+      const counterObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          runCounter(entry.target);
+          observer.unobserve(entry.target);
+        });
+      }, { threshold: 0.2, rootMargin: "0px 0px -24px 0px" });
+      counters.forEach((counter) => counterObserver.observe(counter));
+    } else {
+      counters.forEach(runCounter);
+    }
   }
 
   // 7. FAQ Accordions (Smooth Single-Open)
@@ -373,26 +410,21 @@
     });
   }, { passive: true });
 
-  // 7b. Blog Category Filters, Load More & Article Reader
+  // 7b. Blog Category Filters & Article Reader
   const blogGrid = document.querySelector(".blog-grid");
   const blogFilters = document.querySelectorAll(".blog-filter");
-  const blogLoadMoreBtn = document.getElementById("blogLoadMore");
-  const blogLoadMoreWrap = document.getElementById("blogLoadMoreWrap");
   const blogCountLabel = document.getElementById("blogCount");
 
   if (blogGrid && blogFilters.length) {
     const blogCards = Array.from(blogGrid.querySelectorAll(".blog-card"));
     let activeCategory = "all";
-    let visibleLimit = 6;
-
     const renderBlogGrid = () => {
       const matching = blogCards.filter((card) => activeCategory === "all" || card.dataset.category === activeCategory);
-      const limit = activeCategory === "all" ? visibleLimit : matching.length;
       let shownCount = 0;
 
       blogCards.forEach((card) => {
         const isMatch = activeCategory === "all" || card.dataset.category === activeCategory;
-        if (isMatch && shownCount < limit) {
+        if (isMatch) {
           card.hidden = false;
           card.classList.add("is-visible");
           shownCount += 1;
@@ -405,13 +437,6 @@
         blogCountLabel.textContent = `Showing ${shownCount} of ${matching.length} article${matching.length === 1 ? "" : "s"}`;
       }
 
-      if (blogLoadMoreWrap && blogLoadMoreBtn) {
-        const remaining = matching.length - shownCount;
-        blogLoadMoreWrap.hidden = remaining <= 0;
-        if (remaining > 0) {
-          blogLoadMoreBtn.innerHTML = `Load More Articles (${remaining} remaining) <span aria-hidden="true">↓</span>`;
-        }
-      }
     };
 
     blogFilters.forEach((filterBtn) => {
@@ -425,13 +450,6 @@
         renderBlogGrid();
       });
     });
-
-    if (blogLoadMoreBtn) {
-      blogLoadMoreBtn.addEventListener("click", () => {
-        visibleLimit += 6;
-        renderBlogGrid();
-      });
-    }
 
     renderBlogGrid();
   }
@@ -525,7 +543,10 @@
 
   // 10. 3D Card Tilt with Specular Spotlight & Magnetic Buttons
   if (!reducedMotion && finePointer) {
-    document.querySelectorAll(".tilt-card").forEach((card) => {
+    const tiltTargets = new Set(document.querySelectorAll(
+      ".tilt-card, .service-box-item, .value-item, .service-card-panel, .related-service-card, .service-showcase-card, .technology-card"
+    ));
+    tiltTargets.forEach((card) => {
       card.addEventListener("pointermove", (event) => {
         const bounds = card.getBoundingClientRect();
         const x = (event.clientX - bounds.left) / bounds.width;
@@ -533,21 +554,25 @@
         card.style.setProperty("--mx", `${(x * 100).toFixed(1)}%`);
         card.style.setProperty("--my", `${(y * 100).toFixed(1)}%`);
         const isBento = card.classList.contains("bento-card");
-        const tiltY = isBento ? 6.5 : 5;
-        const tiltX = isBento ? 5.5 : 4.5;
-        card.style.transform = `perspective(1100px) rotateX(${((0.5 - y) * tiltX).toFixed(2)}deg) rotateY(${((x - 0.5) * tiltY).toFixed(2)}deg) translateY(-6px) scale(1.012)`;
+        const isLargePanel = card.classList.contains("service-card-panel") || card.classList.contains("service-showcase-card");
+        const tiltY = isBento ? 6.5 : isLargePanel ? 3.2 : 4.5;
+        const tiltX = isBento ? 5.5 : isLargePanel ? 2.8 : 4;
+        card.style.transform = `perspective(1100px) rotateX(${((0.5 - y) * tiltX).toFixed(2)}deg) rotateY(${((x - 0.5) * tiltY).toFixed(2)}deg) translateY(-5px) scale(1.01)`;
       });
       card.addEventListener("pointerleave", () => {
         card.style.transform = "";
       });
     });
 
-    document.querySelectorAll(".magnetic").forEach((button) => {
+    const magneticTargets = new Set(document.querySelectorAll(
+      ".magnetic, .bd-cta-btn, .bd-cta-secondary, .home-btn, .banner-cta, .hero-secondary, .service-btn-primary, .nav-cta, .submit-button, .enquiry-submit"
+    ));
+    magneticTargets.forEach((button) => {
       button.addEventListener("pointermove", (event) => {
         const bounds = button.getBoundingClientRect();
         const x = event.clientX - bounds.left - bounds.width / 2;
         const y = event.clientY - bounds.top - bounds.height / 2;
-        button.style.transform = `translate(${(x * 0.13).toFixed(2)}px, ${(y * 0.18).toFixed(2)}px)`;
+        button.style.transform = `translate(${(x * 0.11).toFixed(2)}px, ${(y * 0.14 - 2).toFixed(2)}px)`;
       });
       button.addEventListener("pointerleave", () => {
         button.style.transform = "";
