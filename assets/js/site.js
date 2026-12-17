@@ -3,6 +3,15 @@
 
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+
+  // Central Contact Configuration
+  const BUSINESS_DOCTOR_CONTACT = {
+    email: "sales@businessdoctor.com",
+    phone: "+91 99994 48988",
+    whatsapp: "919999448988",
+    whatsappMessage: "Hello Business Doctor, I would like to discuss your digital services."
+  };
+
   const progress = document.querySelector(".scroll-progress");
   const parallaxItems = document.querySelectorAll("[data-parallax]");
   const siteHeader = document.querySelector(".site-header");
@@ -173,10 +182,45 @@
     const currentPage = document.body.dataset.page;
     const currentPageLink = siteNavigation.querySelector(`[data-page-link="${currentPage}"]`);
     if (currentPageLink) currentPageLink.setAttribute("aria-current", "page");
+
+    const currentServiceSlug = document.body.dataset.serviceSlug;
+    if (currentServiceSlug) {
+      const serviceMegaLinks = Array.from(siteNavigation.querySelectorAll(".mega-link"));
+      const activeServiceLink = serviceMegaLinks.find(
+        (link) => (link.getAttribute("href") || "").replace(/\.html$/i, "") === currentServiceSlug
+      );
+
+      if (activeServiceLink) {
+        activeServiceLink.classList.add("is-active-service");
+        activeServiceLink.setAttribute("aria-current", "page");
+
+        const serviceSections = Array.from(document.querySelectorAll("main > section"));
+        if (serviceSections.length > 1) {
+          let serviceScrollTicking = false;
+          const syncActiveServiceOnScroll = () => {
+            serviceScrollTicking = false;
+            const headerH = siteHeader ? siteHeader.offsetHeight : 78;
+            const isPastHero = serviceSections[1].getBoundingClientRect().top <= headerH + 140;
+            activeServiceLink.classList.toggle("is-scroll-active", isPastHero);
+            if (megaTrigger) {
+              megaTrigger.classList.toggle("is-service-scrolled", isPastHero);
+            }
+          };
+
+          window.addEventListener("scroll", () => {
+            if (!serviceScrollTicking) {
+              serviceScrollTicking = true;
+              window.requestAnimationFrame(syncActiveServiceOnScroll);
+            }
+          }, { passive: true });
+          syncActiveServiceOnScroll();
+        }
+      }
+    }
   }
 
   // 3. Scroll Progress, Sticky Elevation & Subtle Scroll Parallax
-  const autoParallaxTargets = document.querySelectorAll(".page-hero-aside, .faq-intro-col");
+  const autoParallaxTargets = document.querySelectorAll(".page-hero-aside");
   autoParallaxTargets.forEach((el) => {
     if (!el.hasAttribute("data-parallax")) el.dataset.parallax = "0.028";
   });
@@ -496,6 +540,10 @@
 
     document.querySelectorAll("[data-blog-read]").forEach((trigger) => {
       trigger.addEventListener("click", (event) => {
+        const href = trigger.getAttribute("href") || "";
+        if (href && !href.startsWith("#")) {
+          return;
+        }
         event.preventDefault();
         const card = trigger.closest(".blog-card, .blog-featured");
         openBlogReader(card);
@@ -513,630 +561,1014 @@
     });
   }
 
-  // 8. Technology Stack Filters
-  const technologyFilters = document.querySelectorAll(".technology-filter");
-  const technologyCards = document.querySelectorAll(".technology-card");
-  technologyFilters.forEach((filter) => {
-    filter.addEventListener("click", () => {
-      const selectedCategory = filter.dataset.filter;
-      technologyFilters.forEach((item) => item.classList.toggle("is-active", item === filter));
-      technologyCards.forEach((card) => {
-        const visible = selectedCategory === "all" || card.dataset.category === selectedCategory;
-        card.hidden = !visible;
-        if (visible) card.classList.add("is-visible");
-      });
-    });
-  });
+  // 7c. Dynamic Right-Sidebar Table of Contents & Scroll-Spy (Blog & Service Detail Pages)
+  const blogMain = document.querySelector(".blog-detail-main");
+  const serviceMain = document.querySelector(".service-detail-main");
+  const contentMain = blogMain || serviceMain;
+  const blogTocNav = document.querySelector(".blog-toc-nav");
+  const blogTocList = document.getElementById("blogSidebarTocList");
+      if (contentMain && blogTocList) {
+        let rawHeadings = [];
+        if (blogMain) {
+          rawHeadings = Array.from(
+            blogMain.querySelectorAll(
+              ".blog-article-body h2, .blog-article-body h3:not(.blog-info-tile h3):not(.blog-step-item h3), .blog-faq-block h2"
+            )
+          );
+          const enquiryHeading = document.querySelector("#blog-enquiry .section-header h2");
+          if (enquiryHeading) {
+            rawHeadings.push(enquiryHeading);
+          }
+        } else if (serviceMain) {
+          rawHeadings = Array.from(serviceMain.querySelectorAll("h2"));
+        }
 
-  // 9. Process Timeline Draw
-  const timeline = document.querySelector(".timeline");
-  if (timeline && "IntersectionObserver" in window) {
-    const timelineObserver = new IntersectionObserver((entries, observer) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        timeline.classList.add("is-visible");
-        observer.unobserve(timeline);
-      });
-    }, { threshold: 0.2 });
-    timelineObserver.observe(timeline);
-  }
+        const usedIds = new Set(
+          Array.from(document.querySelectorAll("[id]")).map((el) => el.id).filter(Boolean)
+        );
+        const tocEntries = [];
+        let sectionNum = 1;
 
-  // 10. 3D Card Tilt with Specular Spotlight & Magnetic Buttons
-  if (!reducedMotion && finePointer) {
-    const tiltTargets = new Set(document.querySelectorAll(
-      ".tilt-card, .service-box-item, .value-item, .service-card-panel, .related-service-card, .service-showcase-card, .technology-card"
-    ));
-    tiltTargets.forEach((card) => {
-      card.addEventListener("pointermove", (event) => {
-        const bounds = card.getBoundingClientRect();
-        const x = (event.clientX - bounds.left) / bounds.width;
-        const y = (event.clientY - bounds.top) / bounds.height;
-        card.style.setProperty("--mx", `${(x * 100).toFixed(1)}%`);
-        card.style.setProperty("--my", `${(y * 100).toFixed(1)}%`);
-        const isBento = card.classList.contains("bento-card");
-        const isLargePanel = card.classList.contains("service-card-panel") || card.classList.contains("service-showcase-card");
-        const tiltY = isBento ? 6.5 : isLargePanel ? 3.2 : 4.5;
-        const tiltX = isBento ? 5.5 : isLargePanel ? 2.8 : 4;
-        card.style.transform = `perspective(1100px) rotateX(${((0.5 - y) * tiltX).toFixed(2)}deg) rotateY(${((x - 0.5) * tiltY).toFixed(2)}deg) translateY(-5px) scale(1.01)`;
-      });
-      card.addEventListener("pointerleave", () => {
-        card.style.transform = "";
-      });
-    });
+        rawHeadings.forEach((heading, idx) => {
+          const rawText = (heading.textContent || "").replace(/\s+/g, " ").trim();
+          if (!rawText) return;
 
-    const magneticTargets = new Set(document.querySelectorAll(
-      ".magnetic, .bd-cta-btn, .bd-cta-secondary, .home-btn, .banner-cta, .hero-secondary, .service-btn-primary, .nav-cta, .submit-button, .enquiry-submit"
-    ));
-    magneticTargets.forEach((button) => {
-      button.addEventListener("pointermove", (event) => {
-        const bounds = button.getBoundingClientRect();
-        const x = event.clientX - bounds.left - bounds.width / 2;
-        const y = event.clientY - bounds.top - bounds.height / 2;
-        button.style.transform = `translate(${(x * 0.11).toFixed(2)}px, ${(y * 0.14 - 2).toFixed(2)}px)`;
-      });
-      button.addEventListener("pointerleave", () => {
-        button.style.transform = "";
-      });
-    });
-  }
+          const cleanText = rawText.replace(/^\d+\.\s*/, "");
+          const takeawaysWrap = heading.closest(".blog-key-takeaways[id]");
+          const faqWrap = heading.closest(".blog-faq-block[id]");
+          const enquiryWrap = heading.closest("#blog-enquiry, #service-enquiry");
+          let anchorEl = heading;
+          let targetId = heading.getAttribute("id") || "";
 
-  // 11. Contact Form Demo Handler
-  const form = document.querySelector(".contact-form");
-  if (form) {
-    form.addEventListener("submit", (event) => {
-      event.preventDefault();
-      const status = form.querySelector(".form-status");
-      if (status) status.textContent = "Thanks — this demo form is ready to connect to your inbox.";
-      form.reset();
-    });
-  }
+          if (!targetId && takeawaysWrap) {
+            anchorEl = takeawaysWrap;
+            targetId = takeawaysWrap.id;
+          } else if (!targetId && faqWrap) {
+            anchorEl = faqWrap;
+            targetId = faqWrap.id;
+          } else if (!targetId && enquiryWrap) {
+            anchorEl = enquiryWrap;
+            targetId = enquiryWrap.id;
+          }
 
-  // 12. Projects Gallery Drag
-  const projectGallery = document.querySelector(".project-gallery");
-  if (projectGallery) {
-    let pointerStart = 0;
-    let initialScroll = 0;
-    let dragged = false;
-    projectGallery.addEventListener("pointerdown", (event) => {
-      if (event.pointerType === "mouse" && event.button !== 0) return;
-      pointerStart = event.clientX;
-      initialScroll = projectGallery.scrollLeft;
-      dragged = false;
-      projectGallery.setPointerCapture(event.pointerId);
-    });
-    projectGallery.addEventListener("pointermove", (event) => {
-      if (!projectGallery.hasPointerCapture(event.pointerId)) return;
-      const distance = event.clientX - pointerStart;
-      if (Math.abs(distance) > 5) dragged = true;
-      if (dragged) projectGallery.scrollLeft = initialScroll - distance;
-    });
-    projectGallery.addEventListener("pointerup", (event) => {
-      if (projectGallery.hasPointerCapture(event.pointerId)) projectGallery.releasePointerCapture(event.pointerId);
-      if (dragged) {
-        projectGallery.classList.add("is-dragging");
-        window.setTimeout(() => projectGallery.classList.remove("is-dragging"), 120);
-      }
-    });
-    projectGallery.addEventListener("click", (event) => {
-      if (dragged) {
-        event.preventDefault();
-        event.stopPropagation();
-        dragged = false;
-      }
-    }, true);
-  }
-
-  // 13. Smooth Page Transitions
-  document.querySelectorAll('a[href$=".html"]').forEach((link) => {
-    link.addEventListener("click", (event) => {
-      const targetUrl = new URL(link.href, location.href);
-      if (targetUrl.origin !== location.origin || targetUrl.pathname === location.pathname) return;
-      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || link.target === "_blank") return;
-      const transition = document.querySelector(".page-transition") || document.body.appendChild(document.createElement("div"));
-      transition.classList.add("page-transition", "is-active");
-      event.preventDefault();
-      window.setTimeout(() => { location.href = targetUrl.href; }, reducedMotion ? 0 : 280);
-    });
-  });
-
-  // 14. Immediate Hero Ready State (Non-blocking Preloader)
-  const preloader = document.querySelector(".preloader");
-  let loadedFinished = false;
-  const finishLoad = () => {
-    if (loadedFinished) return;
-    loadedFinished = true;
-    if (preloader) preloader.classList.add("is-hidden");
-    document.body.classList.remove("is-loading");
-    document.body.classList.add("is-ready");
-    if (location.hash) {
-      const targetEl = document.querySelector(location.hash);
-      if (targetEl) {
-        const headerH = siteHeader ? siteHeader.offsetHeight : 78;
-        const tocEl = document.querySelector(".services-toc");
-        const tocH = tocEl && targetEl.closest("#capabilities") ? tocEl.offsetHeight + 20 : 20;
-        const y = targetEl.getBoundingClientRect().top + window.scrollY - (headerH + tocH);
-        window.scrollTo({ top: Math.max(0, y), behavior: "instant" });
-      }
-    }
-    window.requestAnimationFrame(revealVisibleNow);
-  };
-  finishLoad();
-
-  // 15. Services Page Table of Contents (Smooth Scroll & Active Section Highlight)
-  const servicesToc = document.querySelector(".services-toc");
-  if (servicesToc) {
-    const tocList = servicesToc.querySelector(".services-toc-list");
-    const tocLinks = Array.from(servicesToc.querySelectorAll('.services-toc-link[href^="#"]'));
-    const tocActiveLabel = document.getElementById("tocActiveLabel");
-    const tocEntries = tocLinks
-      .map((link) => {
-        const id = link.getAttribute("href").slice(1);
-        const section = document.getElementById(id);
-        return section ? { id, link, section } : null;
-      })
-      .filter(Boolean);
-
-    if (tocEntries.length) {
-      let activeId = "";
-      let pinnedId = "";
-      let pinnedTargetY = 0;
-      let pinnedUntil = 0;
-      let tocTicking = false;
-
-      const getTocOffset = (section) => {
-        const headerH = siteHeader ? siteHeader.offsetHeight : 78;
-        const tocH = section && section.closest("#capabilities") ? servicesToc.offsetHeight + 20 : 20;
-        return headerH + tocH;
-      };
-
-      const setActiveTocLink = (id) => {
-        if (!id || id === activeId) return;
-        activeId = id;
-        tocEntries.forEach(({ id: entryId, link }) => {
-          const isMatch = entryId === id;
-          link.classList.toggle("is-active", isMatch);
-          if (isMatch) {
-            link.setAttribute("aria-current", "location");
-            if (tocActiveLabel) {
-              tocActiveLabel.textContent = link.dataset.tocTitle || link.textContent.trim();
+          if (!targetId) {
+            const base = cleanText
+              .toLowerCase()
+              .replace(/&/g, "and")
+              .replace(/[^a-z0-9]+/g, "-")
+              .replace(/^-+|-+$/g, "") || `section-${idx + 1}`;
+            let candidate = base;
+            let suffix = 2;
+            while (usedIds.has(candidate)) {
+              candidate = `${base}-${suffix}`;
+              suffix += 1;
             }
-            if (tocList && tocList.scrollWidth > tocList.clientWidth + 4) {
-              const targetLeft = link.offsetLeft - (tocList.clientWidth - link.offsetWidth) / 2;
-              tocList.scrollTo({ left: Math.max(0, targetLeft), behavior: reducedMotion ? "auto" : "smooth" });
-            }
+            targetId = candidate;
+            heading.id = targetId;
+            usedIds.add(targetId);
+          }
+
+          const isSubheading = Boolean(blogMain && heading.tagName === "H3" && !takeawaysWrap);
+
+          const li = document.createElement("li");
+          const a = document.createElement("a");
+          a.className = isSubheading ? "blog-toc-item is-sub" : "blog-toc-item";
+          a.href = `#${targetId}`;
+
+          if (isSubheading) {
+            const dotEl = document.createElement("span");
+            dotEl.className = "blog-toc-subdot";
+            dotEl.setAttribute("aria-hidden", "true");
+            a.appendChild(dotEl);
           } else {
-            link.removeAttribute("aria-current");
+            const numStr = String(sectionNum).padStart(2, "0");
+            sectionNum += 1;
+            const numEl = document.createElement("span");
+            numEl.className = "blog-toc-num";
+            numEl.textContent = numStr;
+            a.appendChild(numEl);
+          }
+
+          const label = document.createElement("span");
+          label.className = "blog-toc-text";
+          label.textContent = cleanText;
+
+          a.appendChild(label);
+          li.appendChild(a);
+          blogTocList.appendChild(li);
+
+          tocEntries.push({ targetEl: anchorEl, headingEl: heading, link: a, id: targetId });
+        });
+
+        if (blogTocNav) {
+          blogTocNav.scrollTop = 0;
+        }
+
+        const keepActiveVisible = (activeLink) => {
+          if (!blogTocNav || !activeLink) return;
+          const navRect = blogTocNav.getBoundingClientRect();
+          const linkRect = activeLink.getBoundingClientRect();
+          if (linkRect.top < navRect.top + 8) {
+            blogTocNav.scrollTop += linkRect.top - navRect.top - 12;
+          } else if (linkRect.bottom > navRect.bottom - 8) {
+            blogTocNav.scrollTop += linkRect.bottom - navRect.bottom + 12;
+          }
+        };
+
+        const setActiveToc = (activeId, allowScroll) => {
+          let matched = null;
+          tocEntries.forEach((entry) => {
+            const isCurrent = entry.id === activeId;
+            entry.link.classList.toggle("is-active", isCurrent);
+            if (isCurrent) {
+              entry.link.setAttribute("aria-current", "location");
+              matched = entry.link;
+            } else {
+              entry.link.removeAttribute("aria-current");
+            }
+          });
+          if (allowScroll && matched) keepActiveVisible(matched);
+        };
+
+        tocEntries.forEach((entry) => {
+          entry.link.addEventListener("click", (event) => {
+            event.preventDefault();
+            event.stopPropagation();
+            entry.targetEl.scrollIntoView({
+              behavior: reducedMotion ? "auto" : "smooth",
+              block: "start"
+            });
+            setActiveToc(entry.id, true);
+            history.replaceState(null, "", `#${entry.id}`);
+          });
+        });
+
+        let tocRaf = 0;
+        const syncTocOnScroll = (allowScroll = true) => {
+          tocRaf = 0;
+          if (!tocEntries.length) return;
+          const headerH = siteHeader ? siteHeader.offsetHeight : 78;
+          const marker = headerH + 54;
+          let current = tocEntries[0];
+
+          for (let i = 0; i < tocEntries.length; i += 1) {
+            const top = tocEntries[i].targetEl.getBoundingClientRect().top;
+            if (top <= marker) {
+              current = tocEntries[i];
+            } else {
+              break;
+            }
+          }
+
+          if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 28) {
+            current = tocEntries[tocEntries.length - 1];
+          }
+          setActiveToc(current.id, allowScroll);
+        };
+
+        const requestTocSync = () => {
+          if (!tocRaf) tocRaf = window.requestAnimationFrame(() => syncTocOnScroll(true));
+        };
+
+        window.addEventListener("scroll", requestTocSync, { passive: true });
+        window.addEventListener("resize", requestTocSync, { passive: true });
+        syncTocOnScroll(false);
+      }
+
+      // 8. Technology Stack Filters
+      const technologyFilters = document.querySelectorAll(".technology-filter");
+      const technologyCards = document.querySelectorAll(".technology-card");
+      technologyFilters.forEach((filter) => {
+        filter.addEventListener("click", () => {
+          const selectedCategory = filter.dataset.filter;
+          technologyFilters.forEach((item) => item.classList.toggle("is-active", item === filter));
+          technologyCards.forEach((card) => {
+            const visible = selectedCategory === "all" || card.dataset.category === selectedCategory;
+            card.hidden = !visible;
+            if (visible) card.classList.add("is-visible");
+          });
+        });
+      });
+
+      // 9. Process Timeline Draw
+      const timelines = document.querySelectorAll(".timeline, .about-timeline");
+      if (timelines.length && "IntersectionObserver" in window) {
+        const timelineObserver = new IntersectionObserver((entries, observer) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            entry.target.classList.add("is-visible");
+            observer.unobserve(entry.target);
+          });
+        }, { threshold: 0.15 });
+        timelines.forEach((el) => timelineObserver.observe(el));
+      }
+
+      // 10. 3D Card Tilt with Specular Spotlight & Magnetic Buttons
+      if (!reducedMotion && finePointer) {
+        const tiltTargets = Array.from(document.querySelectorAll(
+          ".tilt-card, .service-box-item, .value-item, .service-card-panel, .related-service-card, .service-showcase-card, .technology-card"
+        )).filter((el) => !el.classList.contains("faq-visual-card"));
+        tiltTargets.forEach((card) => {
+          card.addEventListener("pointermove", (event) => {
+            const bounds = card.getBoundingClientRect();
+            const x = (event.clientX - bounds.left) / bounds.width;
+            const y = (event.clientY - bounds.top) / bounds.height;
+            card.style.setProperty("--mx", `${(x * 100).toFixed(1)}%`);
+            card.style.setProperty("--my", `${(y * 100).toFixed(1)}%`);
+            const isBento = card.classList.contains("bento-card");
+            const isLargePanel = card.classList.contains("service-card-panel") || card.classList.contains("service-showcase-card");
+            const tiltY = isBento ? 6.5 : isLargePanel ? 3.2 : 4.5;
+            const tiltX = isBento ? 5.5 : isLargePanel ? 2.8 : 4;
+            card.style.transform = `perspective(1100px) rotateX(${((0.5 - y) * tiltX).toFixed(2)}deg) rotateY(${((x - 0.5) * tiltY).toFixed(2)}deg) translateY(-5px) scale(1.01)`;
+          });
+          card.addEventListener("pointerleave", () => {
+            card.style.transform = "";
+          });
+        });
+
+        const magneticTargets = new Set(document.querySelectorAll(
+          ".magnetic, .bd-cta-btn, .bd-cta-secondary, .home-btn, .banner-cta, .hero-secondary, .service-btn-primary, .nav-cta, .submit-button, .enquiry-submit"
+        ));
+        magneticTargets.forEach((button) => {
+          button.addEventListener("pointermove", (event) => {
+            const bounds = button.getBoundingClientRect();
+            const x = event.clientX - bounds.left - bounds.width / 2;
+            const y = event.clientY - bounds.top - bounds.height / 2;
+            button.style.transform = `translate(${(x * 0.11).toFixed(2)}px, ${(y * 0.14 - 2).toFixed(2)}px)`;
+          });
+          button.addEventListener("pointerleave", () => {
+            button.style.transform = "";
+          });
+        });
+      }
+
+      // 11. Fallback Contact Form Demo Handler (skip upgraded .js-enquiry-form instances)
+      const form = document.querySelector(".contact-form:not(.js-enquiry-form)");
+      if (form) {
+        form.addEventListener("submit", (event) => {
+          event.preventDefault();
+          const status = form.querySelector(".form-status");
+          if (status) status.textContent = "Thanks — this demo form is ready to connect to your inbox.";
+          form.reset();
+        });
+      }
+
+      // 12. Projects Gallery Drag
+      const projectGallery = document.querySelector(".project-gallery");
+      if (projectGallery) {
+        let pointerStart = 0;
+        let initialScroll = 0;
+        let dragged = false;
+        projectGallery.addEventListener("pointerdown", (event) => {
+          if (event.pointerType === "mouse" && event.button !== 0) return;
+          pointerStart = event.clientX;
+          initialScroll = projectGallery.scrollLeft;
+          dragged = false;
+          projectGallery.setPointerCapture(event.pointerId);
+        });
+        projectGallery.addEventListener("pointermove", (event) => {
+          if (!projectGallery.hasPointerCapture(event.pointerId)) return;
+          const distance = event.clientX - pointerStart;
+          if (Math.abs(distance) > 5) dragged = true;
+          if (dragged) projectGallery.scrollLeft = initialScroll - distance;
+        });
+        projectGallery.addEventListener("pointerup", (event) => {
+          if (projectGallery.hasPointerCapture(event.pointerId)) projectGallery.releasePointerCapture(event.pointerId);
+          if (dragged) {
+            projectGallery.classList.add("is-dragging");
+            window.setTimeout(() => projectGallery.classList.remove("is-dragging"), 120);
           }
         });
-      };
+        projectGallery.addEventListener("click", (event) => {
+          if (dragged) {
+            event.preventDefault();
+            event.stopPropagation();
+            dragged = false;
+          }
+        }, true);
+      }
 
-      const updateActiveToc = () => {
-        tocTicking = false;
-        const now = performance.now();
-        if (pinnedId) {
-          if (now < pinnedUntil || Math.abs(window.scrollY - pinnedTargetY) < 110) {
-            setActiveTocLink(pinnedId);
+      // 13. Smooth Page Transitions
+      document.querySelectorAll('a[href$=".html"]').forEach((link) => {
+        link.addEventListener("click", (event) => {
+          const targetUrl = new URL(link.href, location.href);
+          if (targetUrl.origin !== location.origin || targetUrl.pathname === location.pathname) return;
+          if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || link.target === "_blank") return;
+          const transition = document.querySelector(".page-transition") || document.body.appendChild(document.createElement("div"));
+          transition.classList.add("page-transition", "is-active");
+          event.preventDefault();
+          window.setTimeout(() => { location.href = targetUrl.href; }, reducedMotion ? 0 : 280);
+        });
+      });
+
+      // 14. Immediate Hero Ready State (Non-blocking Preloader)
+      const preloader = document.querySelector(".preloader");
+      let loadedFinished = false;
+      const finishLoad = () => {
+        if (loadedFinished) return;
+        loadedFinished = true;
+        if (preloader) preloader.classList.add("is-hidden");
+        document.body.classList.remove("is-loading");
+        document.body.classList.add("is-ready");
+        if (location.hash) {
+          const targetEl = document.querySelector(location.hash);
+          if (targetEl) {
+            const headerH = siteHeader ? siteHeader.offsetHeight : 78;
+            const tocEl = document.querySelector(".services-toc");
+            const tocH = tocEl && targetEl.closest("#capabilities") ? tocEl.offsetHeight + 20 : 20;
+            const y = targetEl.getBoundingClientRect().top + window.scrollY - (headerH + tocH);
+            window.scrollTo({ top: Math.max(0, y), behavior: "instant" });
+          }
+        }
+        window.requestAnimationFrame(revealVisibleNow);
+      };
+      finishLoad();
+
+      // 15. Services Page Table of Contents (Smooth Scroll & Active Section Highlight)
+      const servicesToc = document.querySelector(".services-toc");
+      if (servicesToc) {
+        const tocList = servicesToc.querySelector(".services-toc-list");
+        const tocLinks = Array.from(servicesToc.querySelectorAll('.services-toc-link[href^="#"]'));
+        const tocActiveLabel = document.getElementById("tocActiveLabel");
+        const tocEntries = tocLinks
+          .map((link) => {
+            const id = link.getAttribute("href").slice(1);
+            const section = document.getElementById(id);
+            return section ? { id, link, section } : null;
+          })
+          .filter(Boolean);
+
+        if (tocEntries.length) {
+          let activeId = "";
+          let pinnedId = "";
+          let pinnedTargetY = 0;
+          let pinnedUntil = 0;
+          let tocTicking = false;
+
+          const getTocOffset = (section) => {
+            const headerH = siteHeader ? siteHeader.offsetHeight : 78;
+            const tocH = section && section.closest("#capabilities") ? servicesToc.offsetHeight + 20 : 20;
+            return headerH + tocH;
+          };
+
+          const setActiveTocLink = (id) => {
+            if (!id || id === activeId) return;
+            activeId = id;
+            tocEntries.forEach(({ id: entryId, link }) => {
+              const isMatch = entryId === id;
+              link.classList.toggle("is-active", isMatch);
+              if (isMatch) {
+                link.setAttribute("aria-current", "location");
+                if (tocActiveLabel) {
+                  tocActiveLabel.textContent = link.dataset.tocTitle || link.textContent.trim();
+                }
+                if (tocList && tocList.scrollWidth > tocList.clientWidth + 4) {
+                  const targetLeft = link.offsetLeft - (tocList.clientWidth - link.offsetWidth) / 2;
+                  tocList.scrollTo({ left: Math.max(0, targetLeft), behavior: reducedMotion ? "auto" : "smooth" });
+                }
+              } else {
+                link.removeAttribute("aria-current");
+              }
+            });
+          };
+
+          const updateActiveToc = () => {
+            tocTicking = false;
+            const now = performance.now();
+            if (pinnedId) {
+              if (now < pinnedUntil || Math.abs(window.scrollY - pinnedTargetY) < 110) {
+                setActiveTocLink(pinnedId);
+                return;
+              }
+              pinnedId = "";
+            }
+
+            const nearBottom = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 40;
+            if (nearBottom) {
+              setActiveTocLink(tocEntries[tocEntries.length - 1].id);
+              return;
+            }
+
+            let current = tocEntries[0].id;
+            for (let i = 0; i < tocEntries.length; i += 1) {
+              const entry = tocEntries[i];
+              const threshold = getTocOffset(entry.section) + 42;
+              if (entry.section.getBoundingClientRect().top <= threshold) {
+                current = entry.id;
+              } else {
+                break;
+              }
+            }
+            setActiveTocLink(current);
+          };
+
+          tocEntries.forEach(({ id, link, section }) => {
+            link.addEventListener("click", (event) => {
+              event.preventDefault();
+              const targetY = Math.max(0, section.getBoundingClientRect().top + window.scrollY - getTocOffset(section));
+              pinnedId = id;
+              pinnedTargetY = targetY;
+              pinnedUntil = performance.now() + 900;
+              setActiveTocLink(id);
+              window.scrollTo({ top: targetY, behavior: reducedMotion ? "auto" : "smooth" });
+              history.replaceState(null, "", `#${id}`);
+            });
+          });
+
+          window.addEventListener("scroll", () => {
+            if (!tocTicking) {
+              tocTicking = true;
+              window.requestAnimationFrame(updateActiveToc);
+            }
+          }, { passive: true });
+
+          window.addEventListener("hashchange", () => {
+            const hashId = location.hash.replace(/^#/, "");
+            const match = tocEntries.find((entry) => entry.id === hashId);
+            if (match) setActiveTocLink(match.id);
+          });
+
+          window.addEventListener("toc:select", (event) => {
+            const detail = event.detail || {};
+            const match = tocEntries.find((entry) => entry.id === detail.id);
+            if (match) {
+              pinnedId = match.id;
+              pinnedTargetY = Number.isFinite(detail.targetY) ? detail.targetY : window.scrollY;
+              pinnedUntil = performance.now() + 900;
+              setActiveTocLink(match.id);
+            }
+          });
+
+          const initialHash = location.hash.replace(/^#/, "");
+          const initialMatch = tocEntries.find((entry) => entry.id === initialHash);
+          setActiveTocLink(initialMatch ? initialMatch.id : tocEntries[0].id);
+          if (!initialMatch) updateActiveToc();
+        }
+      }
+
+
+      // FLOATING CONTACT BUTTONS (WHATSAPP & CALLING VIA CENTRAL CONFIG)
+      const telDigits = (BUSINESS_DOCTOR_CONTACT.phone || "").replace(/[^\d+]/g, "");
+      const waDigits = (BUSINESS_DOCTOR_CONTACT.whatsapp || BUSINESS_DOCTOR_CONTACT.phone || "").replace(/\D/g, "");
+      const waText = encodeURIComponent(BUSINESS_DOCTOR_CONTACT.whatsappMessage || "");
+
+      document.querySelectorAll('[data-contact-action="whatsapp"]').forEach((btn) => {
+        if (waDigits) {
+          btn.setAttribute("href", `https://wa.me/${waDigits}${waText ? `?text=${waText}` : ""}`);
+        } else {
+          btn.setAttribute("href", "contact.html#contact-enquiry-form");
+          btn.removeAttribute("target");
+          btn.removeAttribute("rel");
+          btn.addEventListener("click", (event) => {
+            const trigger = document.querySelector("[data-open-enquiry]");
+            if (trigger) {
+              event.preventDefault();
+              trigger.click();
+            }
+          });
+        }
+      });
+
+      document.querySelectorAll('[data-contact-action="call"]').forEach((btn) => {
+        if (telDigits) {
+          btn.setAttribute("href", `tel:${telDigits}`);
+        } else {
+          btn.setAttribute("href", "contact.html#contact-enquiry-form");
+          btn.addEventListener("click", (event) => {
+            const trigger = document.querySelector("[data-open-enquiry]");
+            if (trigger) {
+              event.preventDefault();
+              trigger.click();
+            }
+          });
+        }
+      });
+
+      // BUSINESS DOCTOR CHATBOT
+
+      const chatbotWidget = document.querySelector(".chatbot-widget");
+      const chatbotToggle = document.getElementById("chatbotToggle");
+      const chatbotBox = document.getElementById("chatbotBox");
+      const chatbotClose = document.getElementById("chatbotClose");
+      const chatForm = document.getElementById("chatForm");
+      const chatInput = document.getElementById("chatInput");
+      const chatMessages = document.getElementById("chatMessages");
+
+      if (chatbotWidget && chatbotToggle && chatbotBox && chatbotClose &&
+        chatForm && chatInput && chatMessages) {
+
+        const setChatOpen = (open, restoreFocus = false) => {
+          chatbotWidget.classList.toggle("is-open", open);
+          chatbotBox.classList.toggle("active", open);
+          chatbotToggle.setAttribute("aria-expanded", String(open));
+          chatbotToggle.setAttribute("aria-label", open ? "Close Business Doctor AI assistant" : "Open Business Doctor AI assistant");
+          chatbotBox.setAttribute("aria-hidden", String(!open));
+          if (open) {
+            window.setTimeout(() => chatInput.focus(), 40);
+          } else if (restoreFocus) {
+            chatbotToggle.focus();
+          }
+        };
+
+        // TOGGLE CHAT
+        chatbotToggle.addEventListener("click", () => {
+          const isOpen = chatbotBox.classList.contains("active");
+          setChatOpen(!isOpen);
+        });
+
+        // CLOSE CHAT
+        chatbotClose.addEventListener("click", () => {
+          setChatOpen(false, true);
+        });
+
+        // ADD MESSAGE
+        function addMessage(message, type) {
+          const div = document.createElement("div");
+          div.className = type + "-message";
+          div.textContent = message;
+          chatMessages.appendChild(div);
+          chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        // BOT REPLIES (Predefined keyword responses)
+        function getBotReply(message) {
+          const text = message.toLowerCase();
+
+          if (text.includes("service")) {
+            return "We offer SEO, PPC, Social Media Marketing, SMO, Web Development, E-Commerce Management, Google Business Profile, Graphic Design, Video Editing, and Product Photography.";
+          }
+
+          if (text.includes("seo")) {
+            return "Our SEO services help improve website visibility, technical health, and organic search rankings.";
+          }
+
+          if (text.includes("price") || text.includes("cost") || text.includes("quote")) {
+            return "Our pricing depends on your business requirements. Please reach out via our Contact page for a tailored quote.";
+          }
+
+          if (text.includes("contact")) {
+            return "You can visit our Contact page, email sales@businessdoctor.com, or call +91 99994 48988 to send us an enquiry.";
+          }
+
+          if (text.includes("hello") || text.includes("hi") || text.includes("hey")) {
+            return "Hello! Welcome to Business Doctor. How can I help you today?";
+          }
+
+          return "Thanks for your message! Please tell me more about the service you are interested in, or visit our Contact page to speak with our team.";
+        }
+
+        // SEND MESSAGE WITH TYPING ANIMATION
+        function sendMessage(message) {
+          const cleanMessage = message.trim();
+          if (!cleanMessage) return;
+
+          addMessage(cleanMessage, "user");
+
+          const typing = document.createElement("div");
+          typing.className = "bot-message typing-indicator";
+          typing.setAttribute("aria-label", "Typing reply");
+          typing.innerHTML = "<span></span><span></span><span></span>";
+
+          chatMessages.appendChild(typing);
+          chatMessages.scrollTop = chatMessages.scrollHeight;
+
+          window.setTimeout(() => {
+            typing.remove();
+            addMessage(getBotReply(cleanMessage), "bot");
+          }, 850);
+        }
+
+        // INPUT FORM
+        chatForm.addEventListener("submit", (event) => {
+          event.preventDefault();
+
+          const message = chatInput.value.trim();
+          if (!message) return;
+
+          sendMessage(message);
+          chatInput.value = "";
+          chatInput.focus();
+        });
+
+        // QUICK REPLY BUTTONS
+        chatbotWidget.querySelectorAll(".chatbot-quick button").forEach((button) => {
+          button.addEventListener("click", () => {
+            const question = button.dataset.question || button.textContent || "";
+            sendMessage(question);
+          });
+        });
+
+        // ESCAPE TO CLOSE
+        document.addEventListener("keydown", (event) => {
+          if (event.key === "Escape" && chatbotBox.classList.contains("active")) {
+            setChatOpen(false, true);
+          }
+        });
+      }
+
+      // 16. SHARED ENQUIRY FORM VALIDATION & SUBMISSION + ONCE-PER-PAGE-SESSION POPUP
+      const initEnquiryForm = (formEl) => {
+        if (!formEl) return;
+        const nameInput = formEl.querySelector('[name="name"]');
+        const phoneInput = formEl.querySelector('[name="phone"]');
+        const emailInput = formEl.querySelector('[name="email"]');
+        const serviceSelect = formEl.querySelector('[name="service"]');
+        const messageInput = formEl.querySelector('[name="message"]');
+        const statusEl = formEl.querySelector(".enquiry-status");
+        const submitBtn = formEl.querySelector(".enquiry-submit");
+        const defaultSubmitHtml = submitBtn ? submitBtn.innerHTML : "Submit Enquiry";
+
+        const setFieldError = (field, message) => {
+          if (!field) return;
+          const errorEl = field.closest(".enquiry-field")?.querySelector(".enquiry-error");
+          field.classList.toggle("is-invalid", Boolean(message));
+          field.setAttribute("aria-invalid", String(Boolean(message)));
+          if (errorEl) errorEl.textContent = message || "";
+        };
+
+        const setFormStatus = (type, text) => {
+          if (!statusEl) return;
+          statusEl.className = "enquiry-status";
+          if (type) statusEl.classList.add(`is-${type}`);
+          statusEl.textContent = text || "";
+        };
+
+        const validateEnquiry = () => {
+          let firstInvalid = null;
+
+          if (nameInput) {
+            const nameVal = nameInput.value.trim();
+            if (nameVal.length < 2) {
+              setFieldError(nameInput, "Please enter your full name (at least 2 characters).");
+              firstInvalid = firstInvalid || nameInput;
+            } else {
+              setFieldError(nameInput, "");
+            }
+          }
+
+          if (emailInput) {
+            const emailVal = emailInput.value.trim();
+            if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(emailVal)) {
+              setFieldError(emailInput, "Please enter a valid email address.");
+              firstInvalid = firstInvalid || emailInput;
+            } else {
+              setFieldError(emailInput, "");
+            }
+          }
+
+          if (phoneInput) {
+            const phoneVal = phoneInput.value.trim();
+            const phoneDigits = phoneVal.replace(/\D/g, "");
+            if (!phoneVal || !/^[\d\s()+-]+$/.test(phoneVal) || phoneDigits.length < 7 || phoneDigits.length > 15) {
+              setFieldError(phoneInput, "Please enter a valid contact number (7 to 15 digits).");
+              firstInvalid = firstInvalid || phoneInput;
+            } else {
+              setFieldError(phoneInput, "");
+            }
+          }
+
+          if (serviceSelect) {
+            const serviceVal = serviceSelect.value.trim();
+            if (!serviceVal) {
+              setFieldError(serviceSelect, "Please select a project enquiry type.");
+              firstInvalid = firstInvalid || serviceSelect;
+            } else {
+              setFieldError(serviceSelect, "");
+            }
+          }
+
+          if (firstInvalid) {
+            setFormStatus("error", "Please fix the highlighted fields above before submitting.");
+            firstInvalid.focus();
+            return null;
+          }
+
+          setFormStatus("", "");
+          const payload = {
+            email: (emailInput?.value || "").trim(),
+            phone: (phoneInput?.value || "").trim(),
+            service: (serviceSelect?.value || document.body.dataset.blogService || "").trim(),
+            formId: formEl.id || "",
+            page: location.href
+          };
+          if (nameInput) payload.name = nameInput.value.trim();
+          if (messageInput) payload.message = messageInput.value.trim();
+          return payload;
+        };
+
+        [nameInput, phoneInput, emailInput, serviceSelect].forEach((field) => {
+          if (!field) return;
+          const evt = field.tagName === "SELECT" ? "change" : "input";
+          field.addEventListener(evt, () => {
+            setFieldError(field, "");
+            if (statusEl?.classList.contains("is-error")) setFormStatus("", "");
+          });
+        });
+
+        formEl.addEventListener("submit", async (event) => {
+          event.preventDefault();
+          const payload = validateEnquiry();
+          if (!payload) return;
+
+          const endpoint = (formEl.dataset.endpoint || formEl.getAttribute("action") || "").trim();
+          if (!endpoint) {
+            setFormStatus(
+              "warning",
+              "Validation passed, but no enquiry backend or form endpoint is connected yet. Add your Formspree, Web3Forms, or API endpoint to submit enquiries."
+            );
             return;
           }
-          pinnedId = "";
+
+          if (submitBtn) {
+            submitBtn.disabled = true;
+            submitBtn.textContent = "Submitting...";
+          }
+
+          try {
+            const response = await fetch(endpoint, {
+              method: "POST",
+              headers: {
+                "Accept": "application/json",
+                "Content-Type": "application/json"
+              },
+              body: JSON.stringify(payload)
+            });
+
+            if (!response.ok) {
+              throw new Error(`HTTP ${response.status}`);
+            }
+
+            formEl.reset();
+            setFormStatus("success", "Thank you! Your project enquiry has been submitted successfully. Our team will get in touch with you.");
+          } catch (_) {
+            setFormStatus("error", "Unable to submit your enquiry right now. Please try again or visit our Contact page.");
+          } finally {
+            if (submitBtn) {
+              submitBtn.disabled = false;
+              submitBtn.innerHTML = defaultSubmitHtml;
+            }
+          }
+        });
+      };
+
+      document.querySelectorAll(".js-enquiry-form").forEach(initEnquiryForm);
+
+      const sitePopup = document.getElementById("sitePopup");
+      if (sitePopup) {
+        const pageId = (document.body.dataset.serviceSlug || document.body.dataset.page || location.pathname.replace(/[^a-z0-9]+/gi, "_") || "page").toLowerCase();
+        const POPUP_SESSION_KEY = `bd_enquiry_popup_${pageId}`;
+        const popupClose = document.getElementById("sitePopupClose");
+        const enquiryForm = document.getElementById("enquiryPopupForm");
+        let popupShownThisLoad = false;
+        let previousFocus = null;
+
+        initEnquiryForm(enquiryForm);
+
+        const hasSeenPopup = () => {
+          try {
+            return window.sessionStorage.getItem(POPUP_SESSION_KEY) === "1";
+          } catch (_) {
+            return false;
+          }
+        };
+
+        const markPopupSeen = () => {
+          try {
+            window.sessionStorage.setItem(POPUP_SESSION_KEY, "1");
+          } catch (_) {
+            // Ignore storage errors in restricted browsing modes
+          }
+        };
+
+        const closePopup = (restoreFocus = false) => {
+          markPopupSeen();
+          sitePopup.classList.remove("is-open");
+          sitePopup.setAttribute("aria-hidden", "true");
+          if (restoreFocus && previousFocus && typeof previousFocus.focus === "function") {
+            previousFocus.focus();
+          }
+        };
+
+        const openPopup = (force = false) => {
+          if (sitePopup.classList.contains("is-open")) {
+            return;
+          }
+          if (!force && (popupShownThisLoad || hasSeenPopup())) {
+            return;
+          }
+          popupShownThisLoad = true;
+          markPopupSeen();
+          previousFocus = document.activeElement;
+          sitePopup.classList.add("is-open");
+          sitePopup.setAttribute("aria-hidden", "false");
+          const nameField = document.getElementById("enquiryName");
+          if (force && nameField) {
+            window.setTimeout(() => nameField.focus(), 60);
+          } else if (popupClose) {
+            window.setTimeout(() => popupClose.focus(), 60);
+          }
+        };
+
+        document.querySelectorAll("[data-open-enquiry]").forEach((trigger) => {
+          trigger.addEventListener("click", (event) => {
+            event.preventDefault();
+            openPopup(true);
+          });
+        });
+
+        if (popupClose) {
+          popupClose.addEventListener("click", () => closePopup(true));
         }
 
-        const nearBottom = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 40;
-        if (nearBottom) {
-          setActiveTocLink(tocEntries[tocEntries.length - 1].id);
-          return;
-        }
+        sitePopup.addEventListener("click", (event) => {
+          if (event.target === sitePopup) {
+            closePopup(true);
+          }
+        });
 
-        let current = tocEntries[0].id;
-        for (let i = 0; i < tocEntries.length; i += 1) {
-          const entry = tocEntries[i];
-          const threshold = getTocOffset(entry.section) + 42;
-          if (entry.section.getBoundingClientRect().top <= threshold) {
-            current = entry.id;
+        document.addEventListener("keydown", (event) => {
+          if (event.key === "Escape" && sitePopup.classList.contains("is-open")) {
+            closePopup(true);
+          }
+        });
+
+        if (!hasSeenPopup()) {
+          const schedulePopup = () => {
+            if (hasSeenPopup() || popupShownThisLoad) return;
+            window.setTimeout(() => {
+              if (!hasSeenPopup() && !popupShownThisLoad) {
+                openPopup();
+              }
+            }, reducedMotion ? 300 : 1200);
+          };
+
+          if (document.readyState === "complete") {
+            schedulePopup();
           } else {
-            break;
+            window.addEventListener("load", schedulePopup, { once: true });
           }
         }
-        setActiveTocLink(current);
-      };
+      }
 
-      tocEntries.forEach(({ id, link, section }) => {
+      // 17. Service Hero "Get Started" Focus Helper
+      document.querySelectorAll('a[href="#service-hero-enquiry"]').forEach((link) => {
         link.addEventListener("click", (event) => {
+          const target = document.getElementById("service-hero-enquiry");
+          if (!target) return;
           event.preventDefault();
-          const targetY = Math.max(0, section.getBoundingClientRect().top + window.scrollY - getTocOffset(section));
-          pinnedId = id;
-          pinnedTargetY = targetY;
-          pinnedUntil = performance.now() + 900;
-          setActiveTocLink(id);
-          window.scrollTo({ top: targetY, behavior: reducedMotion ? "auto" : "smooth" });
-          history.replaceState(null, "", `#${id}`);
+          const headerH = siteHeader ? siteHeader.offsetHeight : 78;
+          const y = Math.max(0, target.getBoundingClientRect().top + window.scrollY - (headerH + 18));
+          window.scrollTo({ top: y, behavior: reducedMotion ? "auto" : "smooth" });
+          const firstInput = target.querySelector('input[name="name"]');
+          if (firstInput) window.setTimeout(() => firstInput.focus({ preventScroll: true }), 260);
         });
       });
 
-      window.addEventListener("scroll", () => {
-        if (!tocTicking) {
-          tocTicking = true;
-          window.requestAnimationFrame(updateActiveToc);
-        }
-      }, { passive: true });
+      // 18. Footer Newsletter Subscription Validation (No Fake Submission)
+      document.querySelectorAll(".footer-newsletter-form").forEach((newsletterForm) => {
+        const emailInput = newsletterForm.querySelector('input[type="email"]');
+        const statusEl = newsletterForm.querySelector(".footer-newsletter-status");
+        const submitBtn = newsletterForm.querySelector(".footer-newsletter-btn");
+        const defaultBtnHtml = submitBtn ? submitBtn.innerHTML : "Subscribe";
 
-      window.addEventListener("hashchange", () => {
-        const hashId = location.hash.replace(/^#/, "");
-        const match = tocEntries.find((entry) => entry.id === hashId);
-        if (match) setActiveTocLink(match.id);
-      });
+        const setNewsletterStatus = (type, message) => {
+          if (!statusEl) return;
+          statusEl.className = "footer-newsletter-status";
+          if (type) statusEl.classList.add(`is-${type}`);
+          statusEl.textContent = message || "";
+        };
 
-      window.addEventListener("toc:select", (event) => {
-        const detail = event.detail || {};
-        const match = tocEntries.find((entry) => entry.id === detail.id);
-        if (match) {
-          pinnedId = match.id;
-          pinnedTargetY = Number.isFinite(detail.targetY) ? detail.targetY : window.scrollY;
-          pinnedUntil = performance.now() + 900;
-          setActiveTocLink(match.id);
-        }
-      });
-
-      const initialHash = location.hash.replace(/^#/, "");
-      const initialMatch = tocEntries.find((entry) => entry.id === initialHash);
-      setActiveTocLink(initialMatch ? initialMatch.id : tocEntries[0].id);
-    }
-  }
-
-
-  // BUSINESS DOCTOR CHATBOT
-
-  const chatbotWidget = document.querySelector(".chatbot-widget");
-  const chatbotToggle = document.getElementById("chatbotToggle");
-  const chatbotBox = document.getElementById("chatbotBox");
-  const chatbotClose = document.getElementById("chatbotClose");
-  const chatForm = document.getElementById("chatForm");
-  const chatInput = document.getElementById("chatInput");
-  const chatMessages = document.getElementById("chatMessages");
-
-  if (chatbotWidget && chatbotToggle && chatbotBox && chatbotClose &&
-      chatForm && chatInput && chatMessages) {
-
-    const setChatOpen = (open, restoreFocus = false) => {
-      chatbotWidget.classList.toggle("is-open", open);
-      chatbotBox.classList.toggle("active", open);
-      chatbotToggle.setAttribute("aria-expanded", String(open));
-      chatbotToggle.setAttribute("aria-label", open ? "Close Business Doctor AI assistant" : "Open Business Doctor AI assistant");
-      chatbotBox.setAttribute("aria-hidden", String(!open));
-      if (open) {
-        window.setTimeout(() => chatInput.focus(), 40);
-      } else if (restoreFocus) {
-        chatbotToggle.focus();
-      }
-    };
-
-    // TOGGLE CHAT
-    chatbotToggle.addEventListener("click", () => {
-      const isOpen = chatbotBox.classList.contains("active");
-      setChatOpen(!isOpen);
-    });
-
-    // CLOSE CHAT
-    chatbotClose.addEventListener("click", () => {
-      setChatOpen(false, true);
-    });
-
-    // ADD MESSAGE
-    function addMessage(message, type) {
-      const div = document.createElement("div");
-      div.className = type + "-message";
-      div.textContent = message;
-      chatMessages.appendChild(div);
-      chatMessages.scrollTop = chatMessages.scrollHeight;
-    }
-
-    // BOT REPLIES (Predefined keyword responses)
-    function getBotReply(message) {
-      const text = message.toLowerCase();
-
-      if (text.includes("service")) {
-        return "We offer SEO, PPC, Social Media Marketing, SMO, Web Development, E-Commerce Management, Google Business Profile, Graphic Design, Video Editing, and Product Photography.";
-      }
-
-      if (text.includes("seo")) {
-        return "Our SEO services help improve website visibility, technical health, and organic search rankings.";
-      }
-
-      if (text.includes("price") || text.includes("cost") || text.includes("quote")) {
-        return "Our pricing depends on your business requirements. Please reach out via our Contact page for a tailored quote.";
-      }
-
-      if (text.includes("contact")) {
-        return "You can visit our Contact page or email hello@example.com to send us an enquiry.";
-      }
-
-      if (text.includes("hello") || text.includes("hi") || text.includes("hey")) {
-        return "Hello! Welcome to Business Doctor. How can I help you today?";
-      }
-
-      return "Thanks for your message! Please tell me more about the service you are interested in, or visit our Contact page to speak with our team.";
-    }
-
-    // SEND MESSAGE WITH TYPING ANIMATION
-    function sendMessage(message) {
-      const cleanMessage = message.trim();
-      if (!cleanMessage) return;
-
-      addMessage(cleanMessage, "user");
-
-      const typing = document.createElement("div");
-      typing.className = "bot-message typing-indicator";
-      typing.setAttribute("aria-label", "Typing reply");
-      typing.innerHTML = "<span></span><span></span><span></span>";
-
-      chatMessages.appendChild(typing);
-      chatMessages.scrollTop = chatMessages.scrollHeight;
-
-      window.setTimeout(() => {
-        typing.remove();
-        addMessage(getBotReply(cleanMessage), "bot");
-      }, 850);
-    }
-
-    // INPUT FORM
-    chatForm.addEventListener("submit", (event) => {
-      event.preventDefault();
-
-      const message = chatInput.value.trim();
-      if (!message) return;
-
-      sendMessage(message);
-      chatInput.value = "";
-      chatInput.focus();
-    });
-
-    // QUICK REPLY BUTTONS
-    chatbotWidget.querySelectorAll(".chatbot-quick button").forEach((button) => {
-      button.addEventListener("click", () => {
-        const question = button.dataset.question || button.textContent || "";
-        sendMessage(question);
-      });
-    });
-
-    // ESCAPE TO CLOSE
-    document.addEventListener("keydown", (event) => {
-      if (event.key === "Escape" && chatbotBox.classList.contains("active")) {
-        setChatOpen(false, true);
-      }
-    });
-  }
-
-  // 16. SHARED ENQUIRY FORM VALIDATION & SUBMISSION + ONCE-PER-PAGE-SESSION POPUP
-  const initEnquiryForm = (formEl) => {
-    if (!formEl) return;
-    const nameInput = formEl.querySelector('[name="name"]');
-    const phoneInput = formEl.querySelector('[name="phone"]');
-    const emailInput = formEl.querySelector('[name="email"]');
-    const serviceSelect = formEl.querySelector('[name="service"]');
-    const messageInput = formEl.querySelector('[name="message"]');
-    const statusEl = formEl.querySelector(".enquiry-status");
-    const submitBtn = formEl.querySelector(".enquiry-submit");
-
-    const setFieldError = (field, message) => {
-      if (!field) return;
-      const errorEl = field.closest(".enquiry-field")?.querySelector(".enquiry-error");
-      field.classList.toggle("is-invalid", Boolean(message));
-      field.setAttribute("aria-invalid", String(Boolean(message)));
-      if (errorEl) errorEl.textContent = message || "";
-    };
-
-    const setFormStatus = (type, text) => {
-      if (!statusEl) return;
-      statusEl.className = "enquiry-status";
-      if (type) statusEl.classList.add(`is-${type}`);
-      statusEl.textContent = text || "";
-    };
-
-    const validateEnquiry = () => {
-      let firstInvalid = null;
-
-      const nameVal = (nameInput?.value || "").trim();
-      if (nameVal.length < 2) {
-        setFieldError(nameInput, "Please enter your full name (at least 2 characters).");
-        firstInvalid = firstInvalid || nameInput;
-      } else {
-        setFieldError(nameInput, "");
-      }
-
-      const phoneVal = (phoneInput?.value || "").trim();
-      const phoneDigits = phoneVal.replace(/\D/g, "");
-      if (!phoneVal || !/^[\d\s()+-]+$/.test(phoneVal) || phoneDigits.length < 7 || phoneDigits.length > 15) {
-        setFieldError(phoneInput, "Please enter a valid phone number (7 to 15 digits).");
-        firstInvalid = firstInvalid || phoneInput;
-      } else {
-        setFieldError(phoneInput, "");
-      }
-
-      const emailVal = (emailInput?.value || "").trim();
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(emailVal)) {
-        setFieldError(emailInput, "Please enter a valid email address.");
-        firstInvalid = firstInvalid || emailInput;
-      } else {
-        setFieldError(emailInput, "");
-      }
-
-      const serviceVal = (serviceSelect?.value || "").trim();
-      if (!serviceVal) {
-        setFieldError(serviceSelect, "Please select a project enquiry type.");
-        firstInvalid = firstInvalid || serviceSelect;
-      } else {
-        setFieldError(serviceSelect, "");
-      }
-
-      if (firstInvalid) {
-        setFormStatus("error", "Please fix the highlighted fields above before submitting.");
-        firstInvalid.focus();
-        return null;
-      }
-
-      setFormStatus("", "");
-      return {
-        name: nameVal,
-        phone: phoneVal,
-        email: emailVal,
-        service: serviceVal,
-        message: (messageInput?.value || "").trim(),
-        page: location.href
-      };
-    };
-
-    [nameInput, phoneInput, emailInput, serviceSelect].forEach((field) => {
-      if (!field) return;
-      const evt = field.tagName === "SELECT" ? "change" : "input";
-      field.addEventListener(evt, () => {
-        setFieldError(field, "");
-        if (statusEl?.classList.contains("is-error")) setFormStatus("", "");
-      });
-    });
-
-    formEl.addEventListener("submit", async (event) => {
-      event.preventDefault();
-      const payload = validateEnquiry();
-      if (!payload) return;
-
-      const endpoint = (formEl.dataset.endpoint || formEl.getAttribute("action") || "").trim();
-      if (!endpoint) {
-        setFormStatus(
-          "warning",
-          "Validation passed, but no enquiry backend or form endpoint is connected yet. Add your Formspree, Web3Forms, or API endpoint to submit enquiries."
-        );
-        return;
-      }
-
-      if (submitBtn) {
-        submitBtn.disabled = true;
-        submitBtn.textContent = "Submitting...";
-      }
-
-      try {
-        const response = await fetch(endpoint, {
-          method: "POST",
-          headers: {
-            "Accept": "application/json",
-            "Content-Type": "application/json"
-          },
-          body: JSON.stringify(payload)
-        });
-
-        if (!response.ok) {
-          throw new Error(`HTTP ${response.status}`);
+        if (emailInput) {
+          emailInput.addEventListener("input", () => {
+            emailInput.classList.remove("is-invalid");
+            emailInput.setAttribute("aria-invalid", "false");
+            if (statusEl?.classList.contains("is-error")) setNewsletterStatus("", "");
+          });
         }
 
-        formEl.reset();
-        setFormStatus("success", "Thank you! Your project enquiry has been submitted successfully. Our team will get in touch with you.");
-      } catch (_) {
-        setFormStatus("error", "Unable to submit your enquiry right now. Please try again or visit our Contact page.");
-      } finally {
-        if (submitBtn) {
-          submitBtn.disabled = false;
-          submitBtn.textContent = submitBtn.dataset.label || "Submit Enquiry";
-        }
-      }
-    });
-  };
-
-  document.querySelectorAll(".js-enquiry-form").forEach(initEnquiryForm);
-
-  const sitePopup = document.getElementById("sitePopup");
-  if (sitePopup) {
-    const pageId = (document.body.dataset.serviceSlug || document.body.dataset.page || location.pathname.replace(/[^a-z0-9]+/gi, "_") || "page").toLowerCase();
-    const POPUP_SESSION_KEY = `bd_enquiry_popup_${pageId}`;
-    const popupClose = document.getElementById("sitePopupClose");
-    const enquiryForm = document.getElementById("enquiryPopupForm");
-    let popupShownThisLoad = false;
-    let previousFocus = null;
-
-    initEnquiryForm(enquiryForm);
-
-    const hasSeenPopup = () => {
-      try {
-        return window.sessionStorage.getItem(POPUP_SESSION_KEY) === "1";
-      } catch (_) {
-        return false;
-      }
-    };
-
-    const markPopupSeen = () => {
-      try {
-        window.sessionStorage.setItem(POPUP_SESSION_KEY, "1");
-      } catch (_) {
-        // Ignore storage errors in restricted browsing modes
-      }
-    };
-
-    const closePopup = (restoreFocus = false) => {
-      markPopupSeen();
-      sitePopup.classList.remove("is-open");
-      sitePopup.setAttribute("aria-hidden", "true");
-      if (restoreFocus && previousFocus && typeof previousFocus.focus === "function") {
-        previousFocus.focus();
-      }
-    };
-
-    const openPopup = (force = false) => {
-      if (sitePopup.classList.contains("is-open")) {
-        return;
-      }
-      if (!force && (popupShownThisLoad || hasSeenPopup())) {
-        return;
-      }
-      popupShownThisLoad = true;
-      markPopupSeen();
-      previousFocus = document.activeElement;
-      sitePopup.classList.add("is-open");
-      sitePopup.setAttribute("aria-hidden", "false");
-      const nameField = document.getElementById("enquiryName");
-      if (force && nameField) {
-        window.setTimeout(() => nameField.focus(), 60);
-      } else if (popupClose) {
-        window.setTimeout(() => popupClose.focus(), 60);
-      }
-    };
-
-    document.querySelectorAll("[data-open-enquiry]").forEach((trigger) => {
-      trigger.addEventListener("click", (event) => {
-        event.preventDefault();
-        openPopup(true);
-      });
-    });
-
-    if (popupClose) {
-      popupClose.addEventListener("click", () => closePopup(true));
-    }
-
-    sitePopup.addEventListener("click", (event) => {
-      if (event.target === sitePopup) {
-        closePopup(true);
-      }
-    });
-
-    document.addEventListener("keydown", (event) => {
-      if (event.key === "Escape" && sitePopup.classList.contains("is-open")) {
-        closePopup(true);
-      }
-    });
-
-    if (!hasSeenPopup()) {
-      const schedulePopup = () => {
-        if (hasSeenPopup() || popupShownThisLoad) return;
-        window.setTimeout(() => {
-          if (!hasSeenPopup() && !popupShownThisLoad) {
-            openPopup();
+        newsletterForm.addEventListener("submit", async (event) => {
+          event.preventDefault();
+          const emailVal = (emailInput?.value || "").trim();
+          if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(emailVal)) {
+            if (emailInput) {
+              emailInput.classList.add("is-invalid");
+              emailInput.setAttribute("aria-invalid", "true");
+              emailInput.focus();
+            }
+            setNewsletterStatus("error", "Please enter a valid email address to subscribe.");
+            return;
           }
-        }, reducedMotion ? 300 : 1200);
-      };
 
-      if (document.readyState === "complete") {
-        schedulePopup();
-      } else {
-        window.addEventListener("load", schedulePopup, { once: true });
+          const endpoint = (newsletterForm.dataset.endpoint || newsletterForm.getAttribute("action") || "").trim();
+          if (!endpoint) {
+            setNewsletterStatus(
+              "warning",
+              "Email looks valid, but no newsletter backend endpoint is connected yet. Connect your mailing endpoint to enable subscriptions."
+            );
+            return;
+          }
+
+          if (submitBtn) {
+            submitBtn.disabled = true;
+            submitBtn.textContent = "Subscribing...";
+          }
+
+          try {
+            const res = await fetch(endpoint, {
+              method: "POST",
+              headers: { "Accept": "application/json", "Content-Type": "application/json" },
+              body: JSON.stringify({ email: emailVal, source: location.href })
+            });
+            if (!res.ok) throw new Error(`HTTP ${res.status}`);
+            newsletterForm.reset();
+            setNewsletterStatus("success", "You are subscribed! Thank you for joining Business Doctor updates.");
+          } catch (_) {
+            setNewsletterStatus("error", "Unable to subscribe right now. Please try again later.");
+          } finally {
+            if (submitBtn) {
+              submitBtn.disabled = false;
+              submitBtn.innerHTML = defaultBtnHtml;
+            }
+          }
+        });
+      });
+
+      // 19. Accessible Footer Legal Modal (Privacy Policy & Terms & Conditions)
+      const legalTriggers = document.querySelectorAll("[data-legal-modal]");
+      if (legalTriggers.length) {
+        const legalContent = {
+          privacy: {
+            badge: "Legal · Privacy Policy",
+            title: "Privacy Policy",
+            body: [
+              "Business Doctor respects your privacy. Details submitted through enquiry or consultation forms (such as your name, email address, phone number, and project requirements) are used solely to respond to your request and evaluate your project scope.",
+              "We do not sell or rent client contact details to third parties. Where analytics or form integrations are connected, you retain full ownership of your domains, ad accounts, and analytics properties."
+            ]
+          },
+          terms: {
+            badge: "Legal · Terms & Conditions",
+            title: "Terms & Conditions",
+            body: [
+              "All project deliverables, timelines, and service scopes are confirmed in writing prior to kickoff. Clients retain 100% ownership of custom website codebases, domains, ad accounts, and approved creative deliverables upon completion.",
+              "Portfolio benchmarks and case metrics represent past engagement outcomes and target guidelines; exact campaign performance depends on market competition, offer readiness, and media budget."
+            ]
+          }
+        };
+
+        const modal = document.createElement("div");
+        modal.className = "legal-modal";
+        modal.id = "legalModal";
+        modal.setAttribute("role", "dialog");
+        modal.setAttribute("aria-modal", "true");
+        modal.setAttribute("aria-labelledby", "legalModalTitle");
+        modal.setAttribute("aria-hidden", "true");
+        modal.innerHTML = `
+      <div class="legal-modal-dialog">
+        <button class="legal-modal-close" type="button" aria-label="Close legal dialog">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+        <span class="footer-newsletter-kicker" id="legalModalBadge"></span>
+        <h2 id="legalModalTitle"></h2>
+        <div id="legalModalBody"></div>
+      </div>
+    `;
+        document.body.appendChild(modal);
+
+        const closeBtn = modal.querySelector(".legal-modal-close");
+        const badgeEl = modal.querySelector("#legalModalBadge");
+        const titleEl = modal.querySelector("#legalModalTitle");
+        const bodyEl = modal.querySelector("#legalModalBody");
+        let lastFocus = null;
+
+        const closeLegalModal = () => {
+          modal.classList.remove("is-open");
+          modal.setAttribute("aria-hidden", "true");
+          if (lastFocus && typeof lastFocus.focus === "function") lastFocus.focus();
+        };
+
+        legalTriggers.forEach((trigger) => {
+          trigger.addEventListener("click", (event) => {
+            event.preventDefault();
+            const key = trigger.dataset.legalModal;
+            const entry = legalContent[key];
+            if (!entry) return;
+            badgeEl.textContent = entry.badge;
+            titleEl.textContent = entry.title;
+            bodyEl.innerHTML = entry.body.map((p) => `<p>${p}</p>`).join("");
+            lastFocus = document.activeElement;
+            modal.classList.add("is-open");
+            modal.setAttribute("aria-hidden", "false");
+            window.setTimeout(() => closeBtn.focus(), 40);
+          });
+        });
+
+        closeBtn.addEventListener("click", closeLegalModal);
+        modal.addEventListener("click", (event) => {
+          if (event.target === modal) closeLegalModal();
+        });
+        document.addEventListener("keydown", (event) => {
+          if (event.key === "Escape" && modal.classList.contains("is-open")) closeLegalModal();
+        });
       }
-    }
-  }
 
-})();
+    }) ();

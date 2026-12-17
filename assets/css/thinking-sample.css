@@ -1,0 +1,58 @@
+/* ==========================================================================
+   ISOLATED PREVIEW — ABOUT "THE THINKING BEHIND BETTER BUSINESS GROWTH"
+   Applies ONLY inside preview-thinking-section.html; original files untouched.
+   ========================================================================== */
+
+body.thinking-sample-preview #our-team .section-header-showcase {
+  max-width: 1248px;
+}
+
+body.thinking-sample-preview #our-team .section-header {
+  max-width: 1180px;
+}
+
+body.thinking-sample-preview #our-team .display-heading {
+  font-size: clamp(28px, 3vw, 42px);
+  letter-spacing: -0.025em;
+  line-height: 1.18;
+}
+
+body.thinking-sample-preview #our-team .about-columns {
+  max-width: 980px;
+  margin: 0 auto;
+}
+
+body.thinking-sample-preview #our-team .about-copy {
+  padding: clamp(28px, 3.4vw, 42px) clamp(24px, 4vw, 48px);
+  background: rgba(255, 255, 255, 0.96);
+  border: 1px solid rgba(37, 150, 190, 0.2);
+  border-radius: 24px;
+  box-shadow: 0 20px 52px rgba(15, 38, 62, 0.065), var(--glass-highlight);
+}
+
+body.thinking-sample-preview #our-team .about-copy > p {
+  text-align: left;
+  line-height: 1.82;
+}
+
+body.thinking-sample-preview #our-team .about-copy .bd-cta-row {
+  margin-top: 26px;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 14px;
+}
+
+body.thinking-sample-preview #our-team .about-wide-art {
+  max-width: 980px;
+  margin: 28px auto 0;
+}
+
+@media (max-width: 768px) {
+  body.thinking-sample-preview #our-team .about-copy {
+    padding: 22px 18px;
+    border-radius: 18px;
+  }
+  body.thinking-sample-preview #our-team .about-copy .bd-cta-row {
+    justify-content: flex-start;
+  }
+}
