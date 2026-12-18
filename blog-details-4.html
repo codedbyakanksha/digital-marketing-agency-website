@@ -21,7 +21,7 @@
   </noscript>
   <link rel="preload" as="image" href="assets/images/case-fintech-ppc.jpg"
     fetchpriority="high">
-  <link rel="stylesheet" href="assets/css/site.css">
+  <link rel="stylesheet" href="assets/css/site.css?v=20261218-blog-form-4">
   <script defer src="assets/js/site.js"></script>
   <!-- Canonical URL: add <link rel="canonical" href="https://yourdomain.com/blog-details-4.html"> once production domain is configured -->
   <script type="application/ld+json">
@@ -299,7 +299,7 @@
         </div>
         <a class="nav-link" data-page-link="blog" href="blog.html">Blog</a>
         <a class="nav-link" data-page-link="contact" href="contact.html">Contact</a>
-        <a class="nav-cta magnetic" href="contact.html">Let's Talk <span aria-hidden="true">↗</span></a>
+        <a class="nav-cta magnetic" href="contact.html#contact-form">Let's Talk <span aria-hidden="true">↗</span></a>
       </nav>
     </div>
   </header>
@@ -313,7 +313,7 @@
         <span class="hero-wave hero-wave-two"></span>
       </div>
       <div class="blog-detail-hero-inner">
-        <div class="blog-detail-nav-row reveal-up" style="margin-bottom: 24px;">
+        <div class="blog-detail-nav-row reveal-up">
           <nav class="breadcrumbs" aria-label="Breadcrumb">
             <a href="index.html">Home</a><span aria-hidden="true">/</span>
             <a href="blog.html">Blog</a><span aria-hidden="true">/</span>
@@ -339,49 +339,22 @@
 
           <div class="contact-top-form-col reveal-up">
             <form class="contact-form contact-hero-card js-enquiry-form" id="blogHeroEnquiryForm" data-endpoint="" novalidate>
-              <div class="form-heading"><span>Free Strategy Consultation</span><span>Fields marked * are required</span></div>
               <h2 class="contact-form-title">Send Your Project Enquiry</h2>
               <p class="contact-form-sub">Need help applying insights from this article? Share your goals for tailored advice.</p>
-              <div class="enquiry-row-two">
-                <div class="enquiry-field">
-                  <label for="blogHeroName">Full Name <span aria-hidden="true">*</span></label>
-                  <input id="blogHeroName" type="text" name="name" placeholder="Enter your full name" autocomplete="name" required>
-                  <span class="enquiry-error" aria-live="polite"></span>
-                </div>
-                <div class="enquiry-field">
-                  <label for="blogHeroEmail">Email Address <span aria-hidden="true">*</span></label>
-                  <input id="blogHeroEmail" type="email" name="email" placeholder="you@company.com" autocomplete="email" required>
-                  <span class="enquiry-error" aria-live="polite"></span>
-                </div>
-              </div>
-              <div class="enquiry-row-two">
-                <div class="enquiry-field">
-                  <label for="blogHeroPhone">Phone Number <span aria-hidden="true">*</span></label>
-                  <input id="blogHeroPhone" type="tel" name="phone" placeholder="+91 99994 48988" autocomplete="tel" required>
-                  <span class="enquiry-error" aria-live="polite"></span>
-                </div>
-                <div class="enquiry-field">
-                  <label for="blogHeroService">Service Interested In <span aria-hidden="true">*</span></label>
-                  <select id="blogHeroService" name="service" required>
-              <option value="">Select a service...</option>
-              <option value="SEO Services">SEO Services</option>
-              <option value="PPC Advertising" selected>PPC Advertising</option>
-              <option value="Social Media Marketing">Social Media Marketing</option>
-              <option value="SMO Services">SMO Services</option>
-              <option value="E-Commerce Management">E-Commerce Management</option>
-              <option value="Website Development">Website Development</option>
-              <option value="Google Business Profile">Google Business Profile</option>
-              <option value="Graphic Design">Graphic Design</option>
-              <option value="Video Editing">Video Editing</option>
-              <option value="Product Photography">Product Photography</option>
-              <option value="General Growth Consultation">General Growth Consultation</option>
-                  </select>
-                  <span class="enquiry-error" aria-live="polite"></span>
-                </div>
+              <div class="enquiry-field">
+                <label for="blogHeroName">Full Name <span aria-hidden="true">*</span></label>
+                <input id="blogHeroName" type="text" name="name" placeholder="Enter your full name" autocomplete="name" required>
+                <span class="enquiry-error" aria-live="polite"></span>
               </div>
               <div class="enquiry-field">
-                <label for="blogHeroMessage">Project Requirements</label>
-                <textarea id="blogHeroMessage" name="message" rows="2" placeholder="Tell us about your website, challenges, or growth goals..."></textarea>
+                <label for="blogHeroEmail">Email Address <span aria-hidden="true">*</span></label>
+                <input id="blogHeroEmail" type="email" name="email" placeholder="you@company.com" autocomplete="email" required>
+                <span class="enquiry-error" aria-live="polite"></span>
+              </div>
+              <div class="enquiry-field">
+                <label for="blogHeroPhone">Phone Number <span aria-hidden="true">*</span></label>
+                <input id="blogHeroPhone" type="tel" name="phone" placeholder="+91 99994 48988" autocomplete="tel" required>
+                <span class="enquiry-error" aria-live="polite"></span>
               </div>
               <button type="submit" class="enquiry-submit magnetic" data-label="Send Your Enquiry">Send Your Enquiry <span aria-hidden="true">↗</span></button>
               <p class="enquiry-status" role="status" aria-live="polite"></p>
